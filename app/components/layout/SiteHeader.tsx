@@ -80,7 +80,7 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
             alt="VYTAE"
             width={92}
             height={25}
-            className="h-[19px] w-auto min-[420px]:h-[25px]"
+            className="h-[17px] w-auto min-[340px]:h-[19px] min-[420px]:h-[25px]"
           />
         </Link>
 
