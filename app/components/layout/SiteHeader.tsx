@@ -80,11 +80,11 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
             alt="VYTAE"
             width={92}
             height={25}
-            className="h-[25px] w-auto"
+            className="h-[19px] w-auto min-[420px]:h-[25px]"
           />
         </Link>
 
-        <div className="col-start-3 flex items-center justify-self-end gap-[10px] text-[13px] font-medium min-[760px]:gap-[22px]">
+        <div className="col-start-3 flex items-center justify-self-end gap-[6px] text-[13px] font-medium min-[420px]:gap-[10px] min-[760px]:gap-[22px]">
           <Link
             to="/batch"
             title="Check your Batch Passport"
