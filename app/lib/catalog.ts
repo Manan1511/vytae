@@ -133,8 +133,11 @@ const productRank = (product: Product) => {
 function toProduct(node: ProductNode): Product | null {
   // A product is listed once its content is set in Shopify.
   if (!node.content) return null;
+  const content = JSON.parse(node.content.value) as ProductContent;
   return {
-    ...(JSON.parse(node.content.value) as ProductContent),
+    ...content,
+    // Benefit tiles come from the content file until the store content carries them.
+    benefits: content.benefits ?? PRODUCTS.find((p) => p.handle === node.handle)?.benefits,
     handle: node.handle,
     name: node.title,
     price: Math.round(Number(node.priceRange.minVariantPrice.amount)),
