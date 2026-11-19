@@ -13,6 +13,10 @@ function absoluteImage(src: string): string {
   return /^https?:\/\//.test(src) ? src : absoluteUrl(src);
 }
 
+// The VYTAE logo on brand blue, 1200x630. Pages without a picture of their own share it.
+const LOGO_IMAGE = "/assets/og-logo.png";
+const LOGO_ALT = "VYTAE · Life, Absorbed.";
+
 type MetaInput = {
   title: string;
   description: string;
@@ -26,17 +30,33 @@ type MetaInput = {
 // Route meta for React Router. Every route returns this, so canonical, Open Graph and JSON-LD stay consistent.
 export function seoMeta(input: MetaInput): Record<string, unknown>[] {
   const url = SITE_URL ? absoluteUrl(input.path) : undefined;
-  const image = input.image && SITE_URL ? absoluteImage(input.image) : undefined;
+  const image = SITE_URL ? absoluteImage(input.image ?? LOGO_IMAGE) : undefined;
+  const isLogo = !input.image;
   return [
     { title: input.title },
     { name: "description", content: input.description },
     { property: "og:site_name", content: "VYTAE" },
+    { property: "og:locale", content: "en_IN" },
     { property: "og:title", content: input.title },
     { property: "og:description", content: input.description },
     { property: "og:type", content: input.type ?? "website" },
     ...(url ? [{ property: "og:url", content: url }, { tagName: "link", rel: "canonical", href: url }] : []),
-    ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
+    ...(image
+      ? [
+          { property: "og:image", content: image },
+          ...(isLogo
+            ? [
+                { property: "og:image:width", content: "1200" },
+                { property: "og:image:height", content: "630" },
+                { property: "og:image:alt", content: LOGO_ALT },
+              ]
+            : []),
+          { name: "twitter:image", content: image },
+        ]
+      : []),
     { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
+    { name: "twitter:title", content: input.title },
+    { name: "twitter:description", content: input.description },
     ...(input.noindex ? [{ name: "robots", content: "noindex" }] : []),
     ...(input.jsonLd ?? []).map((data) => ({ "script:ld+json": data })),
   ];
@@ -45,7 +65,12 @@ export function seoMeta(input: MetaInput): Record<string, unknown>[] {
 const CONTEXT = "https://schema.org";
 
 export function organizationLd() {
-  return { "@context": CONTEXT, "@type": "Organization", name: "VYTAE", ...(SITE_URL ? { url: SITE_URL } : {}) };
+  return {
+    "@context": CONTEXT,
+    "@type": "Organization",
+    name: "VYTAE",
+    ...(SITE_URL ? { url: SITE_URL, logo: absoluteUrl("/assets/vytae-logo-black.svg") } : {}),
+  };
 }
 
 export function websiteLd() {
