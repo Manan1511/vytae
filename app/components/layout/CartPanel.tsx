@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { inr } from "../../content/products";
 import { FREE_SHIPPING_FROM, useCartStore, useSavedCartStore } from "../../lib/cart";
 import { closeCartPanel, useCartPanelOpen } from "../../lib/cartPanel";
+import { Stroke } from "../ui/icons";
 
 // Slide-in cart. "Add to bag" opens it, and Secure checkout goes straight to the details step.
 export function CartPanel() {
@@ -75,9 +76,11 @@ export function CartPanel() {
             type="button"
             onClick={closeCartPanel}
             aria-label="Close bag"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-0 bg-frost text-lg text-ink"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-0 bg-frost p-0 text-ink"
           >
-            ×
+            <Stroke size={16} strokeWidth={2}>
+              <path d="M6 6l12 12M18 6L6 18" />
+            </Stroke>
           </button>
         </div>
 
