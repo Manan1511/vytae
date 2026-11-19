@@ -4,6 +4,7 @@ import { inr, type Product } from "../../content/products";
 import { useSavedCartStore } from "../../lib/cart";
 import { Reveal } from "../../lib/motion";
 import { sizedImage } from "../../lib/shopify/image";
+import { addToBag } from "../../lib/cartPanel";
 
 export function ShopCard({ product }: { product: Product }) {
   const cartStore = useSavedCartStore();
@@ -34,7 +35,7 @@ export function ShopCard({ product }: { product: Product }) {
           <button
             type="button"
             onClick={() => {
-              void cartStore.add(product.handle, 1);
+              void addToBag(cartStore, product.handle, 1);
               setAdded(true);
             }}
             className="cursor-pointer rounded-full border border-ink bg-white px-4 py-[13px] text-sm font-semibold whitespace-nowrap text-ink hover:bg-frost"

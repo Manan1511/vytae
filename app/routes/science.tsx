@@ -143,6 +143,13 @@ export default function SciencePage() {
               {subscribed ? "Subscribed ✓" : "Subscribe"}
             </button>
           </form>
+          <p className="m-0 text-[13px] text-[rgba(255,255,255,0.78)]">
+            Unsubscribe anytime.{" "}
+            <Link to="/policies/privacy" className="text-white underline underline-offset-[3px] hover:text-white">
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </div>
       </section>
     </SiteShell>

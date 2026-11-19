@@ -42,6 +42,10 @@ export type CartStore = {
   clear: () => Promise<void>;
 };
 
+// Delivery is charged below this order value (after discounts), and free from it.
+export const SHIPPING_FEE = 79;
+export const FREE_SHIPPING_FROM = 999;
+
 export type BuyLine = { handle: string; quantity: number };
 
 // Buy now opens checkout with one product and leaves the saved cart alone. The link format is handle:quantity.

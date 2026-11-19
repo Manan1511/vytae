@@ -47,8 +47,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   },
 ];
 
-const BADGES = ["[Certification]", "Third-party tested", "Batch-traceable", "Full ingredient disclosure"];
-
 const LEGAL = [
   { label: "Privacy Policy", to: "/policies/privacy" },
   { label: "Terms", to: "/policies/terms" },
@@ -126,19 +124,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-[clamp(32px,4vw,44px)] flex flex-wrap gap-2">
-          {BADGES.map((badge) => (
-            <span
-              key={badge}
-              className="inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.22)] px-3.5 py-[7px] text-[11px] font-semibold tracking-[0.04em] whitespace-nowrap text-white"
-            >
-              <span className="h-[5px] w-[5px] rounded-full bg-[#8fd4b0]" />
-              {badge}
-            </span>
-          ))}
-        </div>
-
-        <p className="mt-[18px] mb-0 max-w-[820px] text-[11px] leading-[1.7] text-[rgba(255,255,255,0.6)] text-pretty">
+        <p className="mt-[clamp(32px,4vw,44px)] mb-0 max-w-[820px] text-[11px] leading-[1.7] text-[rgba(255,255,255,0.6)] text-pretty">
           Food supplements should not be used as a substitute for a varied, balanced diet and a healthy lifestyle. Do not
           exceed the recommended daily dose. Keep out of reach of children. If you are pregnant, breastfeeding, taking
           medication or under medical supervision, consult your healthcare professional before use. These products are

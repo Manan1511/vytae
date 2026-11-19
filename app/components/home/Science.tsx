@@ -32,7 +32,7 @@ export function Science({ articles }: { articles: Post[] }) {
             </Reveal>
           </div>
         </div>
-        <Reveal className="relative min-h-[clamp(360px,44vw,620px)] overflow-hidden rounded-[28px] bg-[#c9d8ea]">
+        <Reveal className="relative aspect-[4/3] w-full max-w-[520px] self-center justify-self-center overflow-hidden rounded-[28px] bg-[#c9d8ea] min-[900px]:justify-self-end">
           <LoopVideo
             src="/assets/science-body.mp4"
             poster="/assets/science-body-c.webp"

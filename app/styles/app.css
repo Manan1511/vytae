@@ -150,3 +150,10 @@
     scroll-behavior: auto;
   }
 }
+
+/* Desktop reads about 10% smaller, like the site at 90% browser zoom, so more of each page fits on one screen. */
+@media (min-width: 1024px) {
+  body {
+    zoom: 0.9;
+  }
+}

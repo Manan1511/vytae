@@ -45,9 +45,9 @@ const STAGES = [
 ];
 
 const PASS_PILL =
-  "inline-flex items-center gap-1.5 rounded-full bg-[#22c55e] py-1.5 pr-3.5 pl-[7px] text-[13px] font-bold text-white";
+  "inline-flex items-center gap-1.5 rounded-full bg-[#15803d] py-1.5 pr-3.5 pl-[7px] text-[13px] font-bold text-white";
 const CHECK_DOT =
-  "flex h-[18px] w-[18px] flex-none items-center justify-center rounded-full bg-white text-[10px] font-bold text-[#16a34a]";
+  "flex h-[18px] w-[18px] flex-none items-center justify-center rounded-full bg-white text-[10px] font-bold text-[#15803d]";
 const INPUT =
   "h-[54px] w-full min-w-0 rounded-xl border border-[#9fb3cc] bg-white px-4 font-medium text-[#1b3a66] outline-none focus:border-ink focus:shadow-[0_0_0_3px_rgba(27,54,93,0.15)]";
 
@@ -230,7 +230,7 @@ export default function BatchPage() {
             </div>
             <div className="h-1 overflow-hidden rounded-full bg-frost">
               <div
-                className="h-full rounded-full bg-[#16a34a] transition-[width] duration-700 ease-soft"
+                className="h-full rounded-full bg-[#15803d] transition-[width] duration-700 ease-soft"
                 style={{ width: `${Math.round((progress / 3) * 100)}%` }}
               />
             </div>
@@ -249,7 +249,7 @@ export default function BatchPage() {
                     </span>
                     <span
                       className={`flex h-[26px] w-[26px] items-center justify-center rounded-full text-[13px] font-bold text-white transition-colors duration-400 ${
-                        done ? "bg-[#16a34a]" : "bg-line"
+                        done ? "bg-[#15803d]" : "bg-line"
                       }`}
                     >
                       {done ? "✓" : ""}
@@ -301,7 +301,7 @@ function PassportView({ batch, onBack, onRestart }: { batch: Batch; onBack: () =
               </Stroke>
               Back
             </button>
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-[#22c55e] py-[7px] pr-3.5 pl-[7px] text-[13px] font-bold whitespace-nowrap text-white shadow-[0_0_0_4px_rgba(34,197,94,0.28)]">
+            <span className="inline-flex items-center gap-2 self-start rounded-full bg-[#15803d] py-[7px] pr-3.5 pl-[7px] text-[13px] font-bold whitespace-nowrap text-white shadow-[0_0_0_4px_rgba(21,128,61,0.28)]">
               <span className={CHECK_DOT}>✓</span>
               Passport verified for this batch
             </span>
@@ -337,7 +337,7 @@ function PassportView({ batch, onBack, onRestart }: { batch: Batch; onBack: () =
               </div>
               <div
                 aria-hidden="true"
-                className="absolute top-[52px] right-[22px] flex h-28 w-28 flex-col items-center justify-center gap-0.5 rounded-full border-[2.5px] border-[#16a34a] bg-[rgba(220,252,231,0.8)] text-[#15913f] shadow-[inset_0_0_0_4px_#ffffff,inset_0_0_0_5.5px_#16a34a] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.3,1.6,.5,1)] delay-[600ms]"
+                className="absolute top-[52px] right-[22px] flex h-28 w-28 flex-col items-center justify-center gap-0.5 rounded-full border-[2.5px] border-[#15803d] bg-[rgba(220,252,231,0.8)] text-[#166534] shadow-[inset_0_0_0_4px_#ffffff,inset_0_0_0_5.5px_#15803d] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.3,1.6,.5,1)] delay-[600ms]"
                 style={{
                   transform: animated ? "rotate(-12deg) scale(1)" : "rotate(-12deg) scale(1.6)",
                   opacity: animated ? 1 : 0,
@@ -402,7 +402,7 @@ function PassportView({ batch, onBack, onRestart }: { batch: Batch; onBack: () =
                 <Stroke size={30} strokeWidth={1.4}>
                   <path d={s.icon} />
                 </Stroke>
-                <span data-gcheck="" className="absolute -right-0.5 -bottom-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#16a34a] text-xs font-bold text-white shadow-[0_0_0_3px_#f6f9fd]">
+                <span data-gcheck="" className="absolute -right-0.5 -bottom-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#15803d] text-xs font-bold text-white shadow-[0_0_0_3px_#f6f9fd]">
                   ✓
                 </span>
               </span>
@@ -430,7 +430,7 @@ function PassportView({ batch, onBack, onRestart }: { batch: Batch; onBack: () =
         <span
           data-flow-fill=""
           aria-hidden="true"
-          className="absolute top-0 left-1/2 h-0 w-0.5 -translate-x-1/2 rounded-sm bg-[linear-gradient(180deg,rgba(22,163,74,0.15),#16a34a)]"
+          className="absolute top-0 left-1/2 h-0 w-0.5 -translate-x-1/2 rounded-sm bg-[linear-gradient(180deg,rgba(21,128,61,0.15),#15803d)]"
         />
       <Stage index={0}>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-start gap-[clamp(28px,5vw,96px)]">
@@ -500,7 +500,7 @@ function PassportView({ batch, onBack, onRestart }: { batch: Batch; onBack: () =
                 <div key={c.k} className="flex flex-col items-start gap-3">
                   <span className="relative flex h-[68px] w-[68px] items-center justify-center rounded-full border-[1.5px] border-ink bg-white text-sm font-bold shadow-[inset_0_0_0_4px_#ffffff,inset_0_0_0_5px_#cddbeb]">
                     {c.k}
-                    <span className="absolute -right-[3px] -bottom-[3px] flex h-[22px] w-[22px] items-center justify-center rounded-full bg-[#16a34a] text-[11px] font-bold text-white shadow-[0_0_0_3px_#ffffff]">
+                    <span className="absolute -right-[3px] -bottom-[3px] flex h-[22px] w-[22px] items-center justify-center rounded-full bg-[#15803d] text-[11px] font-bold text-white shadow-[0_0_0_3px_#ffffff]">
                       ✓
                     </span>
                   </span>
@@ -539,7 +539,7 @@ function PassportView({ batch, onBack, onRestart }: { batch: Batch; onBack: () =
               </span>
             </div>
             <span className="inline-flex items-center gap-2 self-start text-sm font-bold text-[#15803d]">
-              <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#16a34a] text-[10px] text-white">✓</span>
+              <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#15803d] text-[10px] text-white">✓</span>
               Third-party · not manufacturer-affiliated
             </span>
             <Stats stats={batch.stage3.stats} />
@@ -560,7 +560,7 @@ function PassportView({ batch, onBack, onRestart }: { batch: Batch; onBack: () =
           <div className="flex flex-col gap-[22px] text-ink">
             <span className="text-xs font-semibold tracking-[0.14em] text-[#4f6b8f] uppercase">The Vytae promise</span>
             <h2 className="m-0 text-[clamp(40px,5vw,72px)] leading-none font-normal tracking-[-0.03em] text-balance">
-              This batch earned its passport. <span className="text-[#16a34a]">Every batch has to.</span>
+              This batch earned its passport. <span className="text-[#15803d]">Every batch has to.</span>
             </h2>
             <p className="m-0 max-w-[480px] text-lg leading-[1.6] text-pretty text-[#3d5a80]">
               If a batch doesn’t clear all three stages, it doesn’t get a passport, and it doesn’t reach a shelf. That’s the
@@ -587,10 +587,10 @@ function PassportView({ batch, onBack, onRestart }: { batch: Batch; onBack: () =
             {STAGES.map((s) => (
               <div key={s.n} className="grid grid-cols-[44px_minmax(0,1fr)] gap-[18px]">
                 <div className="flex flex-col items-center">
-                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#22c55e] text-lg font-bold text-white shadow-[0_0_0_5px_#dcfce7]">
+                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#15803d] text-lg font-bold text-white shadow-[0_0_0_5px_#dcfce7]">
                     ✓
                   </span>
-                  <span className="w-0.5 flex-1 min-h-7 bg-[#22c55e]" />
+                  <span className="w-0.5 flex-1 min-h-7 bg-[#15803d]" />
                 </div>
                 <div className="flex flex-col gap-1 pt-2 pb-7">
                   <span className="text-[11px] font-bold tracking-[0.2em] text-[#4f6b8f]">STAGE {s.n}</span>
@@ -652,7 +652,7 @@ function Stats({ stats }: { stats: Stat[] }) {
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,130px),1fr))] gap-5 border-t border-[#dfe7f1] pt-6">
       {stats.map((k) => (
         <div key={k.l} className="flex flex-col gap-1.5">
-          <span className={`text-[clamp(32px,3.2vw,44px)] leading-none tracking-[-0.03em] tabular-nums ${k.green ? "text-[#16a34a]" : "text-ink"}`}>
+          <span className={`text-[clamp(32px,3.2vw,44px)] leading-none tracking-[-0.03em] tabular-nums ${k.green ? "text-[#15803d]" : "text-ink"}`}>
             {k.v}
           </span>
           <span className="text-sm leading-[1.4] text-[#4a6488]">{k.l}</span>
@@ -680,7 +680,7 @@ function TestRecord({
       <div className="flex flex-wrap items-center justify-between gap-2.5 bg-[linear-gradient(90deg,#f2f6fb_0%,#ffffff_100%)] px-[clamp(18px,2.4vw,32px)] py-[18px]">
         <span className="text-[13px] font-bold tracking-[0.12em] uppercase">{title}</span>
         <span className="inline-flex items-center gap-2 text-[13px] font-bold text-[#15803d]">
-          <span className={CHECK_DOT.replace("bg-white text-[#16a34a]", "bg-[#16a34a] text-white")}>✓</span>
+          <span className={CHECK_DOT.replace("bg-white text-[#15803d]", "bg-[#15803d] text-white")}>✓</span>
           {passed}
         </span>
       </div>
@@ -701,7 +701,7 @@ function TestRecord({
           </span>
           <span className="flex w-[76px] justify-end">
             <span className={`${PASS_PILL} py-[5px] pr-[11px] pl-1.5 text-xs`}>
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] font-bold text-[#16a34a]">✓</span>
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] font-bold text-[#15803d]">✓</span>
               Pass
             </span>
           </span>
@@ -728,7 +728,7 @@ function Handover({ from, to }: { from: string; to: string }) {
         data-node=""
         className="relative z-[1] flex h-3.5 w-3.5 items-center justify-center justify-self-center rounded-full border border-line bg-white transition-colors duration-500"
       >
-        <span data-ring="" aria-hidden="true" className="absolute -inset-px rounded-full border border-[#16a34a] opacity-0" />
+        <span data-ring="" aria-hidden="true" className="absolute -inset-px rounded-full border border-[#15803d] opacity-0" />
         <span data-dot="" className="h-1.5 w-1.5 rounded-full bg-line transition-colors duration-500" />
       </span>
       <span className="flex min-w-0 flex-col gap-0.5 text-[13px] leading-[1.35] text-ink">

@@ -18,6 +18,7 @@ import { trackViewItem } from "../lib/analytics";
 import { breadcrumbLd, faqLd, productLd, seoMeta } from "../lib/seo";
 import { loadCatalog } from "../lib/catalog";
 import NotFoundPage from "./not-found";
+import { addToBag } from "../lib/cartPanel";
 
 async function loadProductRoute(handle: string | undefined) {
   const catalog = await loadCatalog();
@@ -79,7 +80,7 @@ function ProductView({ product, catalog }: { product: Product; catalog: Product[
   const [added, setAdded] = useState(false);
   const cartStore = useSavedCartStore();
   const addItem = () => {
-    void cartStore.add(product.handle, qty);
+    void addToBag(cartStore, product.handle, qty);
     setAdded(true);
   };
   const n = sectionNumbers(product);

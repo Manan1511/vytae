@@ -7,6 +7,7 @@ import { useStackedCards } from "../../lib/scrollFx";
 import { whatsappUrl } from "../../lib/whatsapp";
 import { BRAND_PATHS } from "../ui/brand";
 import { Fill, Stroke } from "../ui/icons";
+import { addToBag } from "../../lib/cartPanel";
 
 export type SectionNumbers = Record<string, string>;
 
@@ -65,7 +66,7 @@ export function WhySection({ product, n }: { product: Product; n: SectionNumbers
             </span>
             <div className="flex flex-col gap-2 px-6 pt-[22px] pb-[26px]">
               <span className="flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.01em]">
-                <span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[#16a34a] text-[11px] text-white">
+                <span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[#15803d] text-[11px] text-white">
                   ✓
                 </span>
                 {item.t}
@@ -101,7 +102,7 @@ export function ScienceSection({ product, n }: { product: Product; n: SectionNum
           <p className="m-0 text-[17px] leading-[1.6] text-pretty text-[#3d5a80]">{science.lede}</p>
           <Reveal className={`mt-2 flex flex-col gap-3 rounded-[22px] p-[clamp(24px,2.8vw,32px)] ${DARK_PANEL}`}>
             <span className="flex items-center gap-2.5 text-xs font-bold tracking-[0.14em] text-[rgba(255,255,255,0.9)] uppercase">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#16a34a] text-[10px]">✓</span>
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#15803d] text-[10px]">✓</span>
               VYTAE’s takeaway
             </span>
             <span className="text-[clamp(18px,1.5vw,21px)] leading-[1.45] tracking-[-0.01em] text-pretty">
@@ -263,7 +264,7 @@ function PairCard({ item, current }: { item: Product; current: boolean }) {
               <button
                 type="button"
                 onClick={() => {
-                  void cartStore.add(item.handle, 1);
+                  void addToBag(cartStore, item.handle, 1);
                   setAdded(true);
                 }}
                 className="cursor-pointer rounded-full border-0 bg-ink px-[22px] py-[13px] text-sm font-semibold whitespace-nowrap text-white hover:bg-ink-hover"
@@ -297,7 +298,7 @@ function RitualSetCard({ set, singles }: { set: Product; singles: number }) {
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-soft group-hover:scale-[1.03]"
         />
         <span className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-white px-3 py-[7px] text-xs font-semibold whitespace-nowrap text-ink">
-          <span className="h-[7px] w-[7px] rounded-full bg-[#16a34a]" />
+          <span className="h-[7px] w-[7px] rounded-full bg-[#15803d]" />
           Best value · Save [00]%
         </span>
       </Link>
@@ -316,7 +317,7 @@ function RitualSetCard({ set, singles }: { set: Product; singles: number }) {
           <button
             type="button"
             onClick={() => {
-              void cartStore.add(set.handle, 1);
+              void addToBag(cartStore, set.handle, 1);
               setAdded(true);
             }}
             className="cursor-pointer rounded-full bg-white px-[22px] py-[13px] text-sm font-semibold whitespace-nowrap text-ink hover:bg-frost"

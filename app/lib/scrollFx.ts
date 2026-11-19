@@ -98,8 +98,8 @@ export function usePassportFlow(wrapRef: RefObject<HTMLElement | null>, glanceRe
     const vh = () => window.innerHeight;
     const set = (n: HTMLElement, on: boolean) => {
       n.dataset.on = on ? "1" : "";
-      n.style.borderColor = on ? "#16a34a" : "#cddbeb";
-      n.querySelector<HTMLElement>("[data-dot]")!.style.background = on ? "#16a34a" : "#cddbeb";
+      n.style.borderColor = on ? "#15803d" : "#cddbeb";
+      n.querySelector<HTMLElement>("[data-dot]")!.style.background = on ? "#15803d" : "#cddbeb";
     };
 
     boxes.forEach((el) => {

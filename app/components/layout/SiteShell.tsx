@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AnnouncementBar } from "./AnnouncementBar";
+import { CartPanel } from "./CartPanel";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { WhatsAppFab } from "./WhatsAppFab";
@@ -55,6 +56,7 @@ export function SiteShell({ children, variant = "hero", active }: SiteShellProps
         <WhatsAppFab />
       </main>
       <SiteFooter />
+      <CartPanel />
     </div>
   );
 }

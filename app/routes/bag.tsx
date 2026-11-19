@@ -4,7 +4,7 @@ import { SiteShell } from "../components/layout/SiteShell";
 import { INDIAN_STATES } from "../content/states";
 import { inr } from "../content/products";
 import { trackAddPaymentInfo, trackBeginCheckout } from "../lib/analytics";
-import { parseBuyLine, useBuyNowStore, useCartStore, useSavedCartStore } from "../lib/cart";
+import { FREE_SHIPPING_FROM, SHIPPING_FEE, parseBuyLine, useBuyNowStore, useCartStore, useSavedCartStore } from "../lib/cart";
 import { LAST_ORDER_KEY, confirmPayment, openCheckout, startPayment, type ConfirmedPayment } from "../lib/payment";
 
 export function meta() {
@@ -17,8 +17,6 @@ const PACK: Record<string, string> = {
   "sleep-ritual": "Night Onset + Rest Well",
 };
 
-const SHIPPING_FEE = 79;
-const FREE_SHIPPING_FROM = 999;
 const STEPS = ["Bag", "Details", "Payment"] as const;
 
 type Step = "bag" | "details" | "pay";

@@ -38,6 +38,8 @@ export type Product = {
   meta: string[];
   supply: string;
   points: string[];
+  // Short benefit tiles shown under the gallery. Optional: only products with approved copy have them.
+  benefits?: string[];
   exploreHref: string;
   exploreLabel: string;
   images: string[];
@@ -258,6 +260,7 @@ export const PRODUCTS: Product[] = [
     meta: ["60 capsules", "30 servings", "2 capsules per serving"],
     supply: "One bottle · 30-night supply at the suggested serving",
     points: ["Plant-based HPMC capsules", "No fillers or buffering agents"],
+    benefits: ["Promotes deep, uninterrupted sleep", "Reduces muscle cramps", "Supports the nervous system", "Gentle on the gut"],
     exploreHref: "#science",
     exploreLabel: "Explore the science behind Rest Well",
     images: ["/assets/night-reset-jar.webp", "/assets/night-reset-scene.webp", "/assets/hands-capsules.webp", "/assets/open-capsule.webp"],

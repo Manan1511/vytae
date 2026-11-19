@@ -6,6 +6,7 @@ import { useSavedCartStore } from "../../lib/cart";
 import { Reveal } from "../../lib/motion";
 import { Eyebrow } from "../ui/Eyebrow";
 import { Stroke } from "../ui/icons";
+import { addToBag } from "../../lib/cartPanel";
 
 type CardProps = {
   productKey: string;
@@ -58,7 +59,7 @@ function ProductCard({ productKey, href, image, moment, title, tag, desc, specs 
         <div className="mt-auto flex flex-wrap items-center gap-5 pt-1">
           <button
             type="button"
-            onClick={() => void cartStore.add(productKey, 1)}
+            onClick={() => void addToBag(cartStore, productKey, 1)}
             className="relative z-10 inline-flex cursor-pointer items-center rounded-full border-0 bg-ink px-6 py-[13px] text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-ink-hover"
           >
             Add to bag

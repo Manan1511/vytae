@@ -76,6 +76,22 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
               {badge}
             </span>
           </div>
+
+          {product.benefits && (
+            <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 max-[759px]:order-3 min-[760px]:col-start-2">
+              {product.benefits.map((benefit) => (
+                <li
+                  key={benefit}
+                  className="flex items-center gap-3 rounded-2xl border border-line-soft bg-white px-3.5 py-3 text-[13px] leading-[1.35] font-semibold text-ink"
+                >
+                  <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-frost text-[11px] font-bold text-ink">
+                    ✓
+                  </span>
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="sticky top-[84px] flex flex-col gap-[18px] pt-1">
@@ -179,7 +195,7 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
           </div>
 
           <span className="flex items-start gap-2.5 text-sm leading-[1.45] text-ink-body">
-            <Stroke size={18} strokeWidth={1.8} className="mt-px flex-none text-[#16a34a]">
+            <Stroke size={18} strokeWidth={1.8} className="mt-px flex-none text-[#15803d]">
               <rect x="3" y="3" width="18" height="18" rx="3" />
               <path d="M8 12.5l2.5 2.5 5-5.5" />
             </Stroke>
