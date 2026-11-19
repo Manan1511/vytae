@@ -90,7 +90,8 @@ export function MotionFx() {
       opacity: "0",
       transition: "opacity .3s, width .3s, height .3s, margin .3s, background .3s, border-color .3s",
     });
-    if (fine) document.body.append(glow, ring);
+    // Added to the page root, not the body: the body is scaled down on desktop, which would pull the ring off the pointer.
+    if (fine) document.documentElement.append(glow, ring);
 
     let mx = window.innerWidth / 2;
     let my = window.innerHeight / 2;
