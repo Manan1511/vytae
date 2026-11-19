@@ -126,7 +126,8 @@
   .hero-media {
     height: 108vw;
     margin-top: -30vw;
-    object-position: 71% 60%;
+    /* Puts the products of the stock picture in the middle. A slide with its own phone crop sets --pos-sm to 50%. */
+    object-position: var(--pos-sm, 82%) 60%;
   }
 }
 

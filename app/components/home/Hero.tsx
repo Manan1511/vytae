@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { Reveal } from "../../lib/motion";
 import type { HeroSlide } from "../../lib/catalog";
@@ -22,17 +22,20 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
   return (
     <section data-screen-label="Hero" className="hero bg-hero text-white">
       {slides.map((slide, i) => (
-        <img
-          key={`image-${i}`}
-          src={sizedImage(slide.image, 1200)}
-          srcSet={sizedSrcSet(slide.image, [800, 1200, 1600])}
-          sizes="100vw"
-          alt={i === index ? slide.alt : ""}
-          aria-hidden={i !== index || undefined}
-          className="hero-media transition-opacity duration-[800ms] ease-soft"
-          style={{ opacity: i === index ? 1 : 0 }}
-          fetchPriority={i === 0 ? "high" : undefined}
-        />
+        <picture key={`image-${i}`} className="contents">
+          {slide.mobileImage && <source media="(max-width: 759px)" srcSet={sizedSrcSet(slide.mobileImage, [750, 1125, 1400]) ?? slide.mobileImage} sizes="100vw" />}
+          <img
+            src={sizedImage(slide.image, 1200)}
+            srcSet={sizedSrcSet(slide.image, [800, 1200, 1600])}
+            sizes="100vw"
+            alt={i === index ? slide.alt : ""}
+            aria-hidden={i !== index || undefined}
+            className="hero-media transition-opacity duration-[800ms] ease-soft"
+            // A phone crop is already centred on the products. Other pictures are placed by the CSS default.
+            style={{ opacity: i === index ? 1 : 0, ...(slide.mobileImage ? { "--pos-sm": "50%" } : {}) } as CSSProperties}
+            fetchPriority={i === 0 ? "high" : undefined}
+          />
+        </picture>
       ))}
       <div aria-hidden="true" className="hero-scrim" />
 

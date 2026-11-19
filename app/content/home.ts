@@ -2,6 +2,8 @@
 
 export const HERO = {
   image: "/assets/hero-night-e.webp",
+  // Portrait crop of the same picture, centred on the products and sharpened, for phones.
+  mobileImage: "/assets/hero-night-mobile.webp",
   alt: "A VYTAE Night Reset jar and Deep Sleep sachet floating in soft blue light",
   eyebrow: "VYTAE · Life, Absorbed.",
   headline: "Just what your body needs.",

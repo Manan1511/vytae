@@ -10,7 +10,10 @@ import { storefrontEnabled, storefrontQuery } from "./shopify/storefront";
 
 export type { Batch, Post, Product };
 
-export type HeroSlide = { eyebrow: string; headline: string; lead: string; image: string; alt: string };
+export type HeroSlide = { eyebrow: string; headline: string; lead: string; image: string; mobileImage?: string; alt: string };
+
+// The phone crop belongs to the stock hero picture. A slide uses it when its image is that picture, wherever it is hosted.
+const mobileArt = (image: string) => (image.includes("hero-night-e") ? HERO.mobileImage : undefined);
 export type ShopBannerSlide = (typeof SHOP_BANNERS)[number];
 export type Testimonial = { quote: string; name: string; product: string };
 export type TocItem = { id: string; label: string };
@@ -175,13 +178,14 @@ export function useCatalog(): Product[] | null {
 
 export const loadHero = once(async (): Promise<HeroSlide[]> => {
   if (!storefrontEnabled) {
-    return [{ eyebrow: HERO.eyebrow, headline: HERO.headline, lead: HERO.lead, image: HERO.image, alt: HERO.alt }];
+    return [{ eyebrow: HERO.eyebrow, headline: HERO.headline, lead: HERO.lead, image: HERO.image, mobileImage: HERO.mobileImage, alt: HERO.alt }];
   }
   return activeInOrder(await metaobjects("hero_slide")).map((n) => ({
     eyebrow: field(n, "eyebrow"),
     headline: field(n, "headline"),
     lead: field(n, "lead"),
     image: fileUrl(n, "image"),
+    mobileImage: fileUrl(n, "image_mobile") || mobileArt(fileUrl(n, "image")),
     alt: field(n, "image_alt"),
   }));
 });
