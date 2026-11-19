@@ -27,7 +27,7 @@ const EMPTY_DETAILS: Details = { name: "", phone: "", email: "", addr: "", city:
 
 const INPUT = "rounded-[14px] border border-line bg-mist px-3.5 py-3 text-[15px] text-ink outline-none focus:border-ink";
 const PRIMARY =
-  "cursor-pointer rounded-full border-0 bg-[linear-gradient(180deg,#24497a_0%,#26497a_100%)] px-[26px] py-3.5 text-[15px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_12px_24px_-14px_rgba(30,62,106,0.7)] hover:bg-ink-hover";
+  "cursor-pointer rounded-full border-0 bg-ink px-[26px] py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-ink-hover";
 
 // The bag shows the saved cart. A buy now link (?buy=handle:qty) opens checkout with its own cart and leaves the saved one alone.
 export default function BagPage() {

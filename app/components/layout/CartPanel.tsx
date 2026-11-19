@@ -213,7 +213,7 @@ export function CartPanel() {
               <button
                 type="button"
                 onClick={checkout}
-                className="h-[52px] cursor-pointer rounded-full border-0 bg-ink text-[15px] font-semibold text-white hover:bg-ink-hover"
+                className="h-[52px] cursor-pointer rounded-full border-0 bg-ink text-[15px] font-semibold text-white transition-colors hover:bg-ink-hover"
               >
                 Secure checkout · {inr(total)}
               </button>
