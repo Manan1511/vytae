@@ -1,14 +1,15 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { Reveal } from "../../lib/motion";
-import type { HeroSlide } from "../../lib/catalog";
+import { useSection } from "../../lib/content";
 import { sizedImage, sizedSrcSet } from "../../lib/shopify/image";
 import { SlideDot } from "../ui/SlideDot";
 
 const INTERVAL_MS = 7000;
 
 // Slides crossfade in place. Each slide's copy shares one grid cell, so the tallest copy sets the height.
-export function Hero({ slides }: { slides: HeroSlide[] }) {
+export function Hero() {
+  const { slides, primaryLabel, secondaryLabel } = useSection("home-hero");
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -62,13 +63,13 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
                   href="#collection"
                   className="inline-flex items-center rounded-full bg-white px-[30px] py-4 text-[15px] font-semibold whitespace-nowrap text-ink hover:bg-frost"
                 >
-                  Explore the collection <span className="ml-2">→</span>
+                  {primaryLabel} <span className="ml-2">→</span>
                 </a>
                 <Link
                   to="/science"
                   className="inline-flex items-center rounded-full border border-[rgba(255,255,255,0.6)] px-[26px] py-[15px] text-[15px] font-semibold whitespace-nowrap text-white hover:bg-[rgba(255,255,255,0.12)]"
                 >
-                  Our science
+                  {secondaryLabel}
                 </Link>
               </Reveal>
             </div>

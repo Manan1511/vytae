@@ -3,7 +3,7 @@ import { Link, useLoaderData } from "react-router";
 import { SiteShell } from "../components/layout/SiteShell";
 import { Eyebrow } from "../components/ui/Eyebrow";
 import { FEATURED, SCIENCE_CATEGORIES } from "../content/science";
-import { loadPosts } from "../lib/catalog";
+import { loadPosts, useLive } from "../lib/catalog";
 import { seoMeta } from "../lib/seo";
 import { Reveal } from "../lib/motion";
 
@@ -20,7 +20,7 @@ export async function loader() {
 }
 
 export default function SciencePage() {
-  const { posts } = useLoaderData<typeof loader>();
+  const posts = useLive(useLoaderData<typeof loader>().posts, loadPosts);
   const featured = posts.find((p) => p.slug === FEATURED.slug);
   const rest = posts.filter((p) => p.slug !== FEATURED.slug);
   const [category, setCategory] = useState<(typeof SCIENCE_CATEGORIES)[number]>("All");

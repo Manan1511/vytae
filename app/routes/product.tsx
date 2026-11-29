@@ -16,7 +16,7 @@ import type { Product } from "../content/products";
 import { useSavedCartStore } from "../lib/cart";
 import { trackViewItem } from "../lib/analytics";
 import { breadcrumbLd, faqLd, productLd, seoMeta } from "../lib/seo";
-import { loadCatalog } from "../lib/catalog";
+import { loadCatalog, useLive } from "../lib/catalog";
 import NotFoundPage from "./not-found";
 import { addToBag } from "../lib/cartPanel";
 
@@ -69,7 +69,9 @@ export function meta({ loaderData }: { loaderData?: { product: Product | null } 
 }
 
 export default function ProductPage() {
-  const { product, catalog } = useLoaderData<typeof loader>();
+  const data = useLoaderData<typeof loader>();
+  const catalog = useLive(data.catalog, loadCatalog);
+  const product = catalog.find((p) => p.handle === data.product?.handle) ?? data.product;
   if (!product) return <NotFoundPage />;
   return <ProductView key={product.handle} product={product} catalog={catalog} />;
 }

@@ -1,19 +1,15 @@
 import { Link } from "react-router";
 import { SiteShell } from "../components/layout/SiteShell";
 import { Eyebrow } from "../components/ui/Eyebrow";
+import { useSection } from "../lib/content";
 
 export function meta() {
   return [{ title: "Page not found | VYTAE" }, { name: "robots", content: "noindex" }];
 }
 
-const LINKS = [
-  { label: "Shop all products", note: "Night Onset, Rest Well and The Sleep Ritual", to: "/shop" },
-  { label: "Our science", note: "Ingredient notes and the research behind them", to: "/science" },
-  { label: "Check a Batch Passport", note: "See what your batch went through", to: "/batch" },
-  { label: "Talk to us", note: "Questions about an order or a product", to: "/contact" },
-];
 
 export default function NotFound() {
+  const c = useSection("not-found");
   return (
     <SiteShell variant="solid">
       <section
@@ -28,10 +24,10 @@ export default function NotFound() {
           404
         </span>
         <h1 className="m-0 mt-2 text-[clamp(32px,4.4vw,60px)] leading-[1.04] font-normal tracking-[-0.03em] text-balance">
-          This page is off the shelf.
+          {c.heading}
         </h1>
         <p className="m-0 mt-4 max-w-[460px] text-base leading-[1.6] text-ink-soft text-pretty">
-          The page you were looking for doesn’t exist or has moved. Here is where most people are headed.
+          {c.body}
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link to="/" className="rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-hover">
@@ -46,7 +42,7 @@ export default function NotFound() {
         </div>
 
         <ul className="m-0 mt-[clamp(40px,5vw,64px)] grid w-full max-w-[920px] list-none grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-3 p-0 text-left">
-          {LINKS.map((item) => (
+          {c.links.map((item) => (
             <li key={item.to}>
               <Link
                 to={item.to}

@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { useSection } from "../../lib/content";
 import { whatsappUrl } from "../../lib/whatsapp";
 import { BRAND_PATHS } from "../ui/brand";
 import { Fill, Stroke } from "../ui/icons";
@@ -80,6 +81,13 @@ function FooterItem({ link }: { link: FooterLink }) {
 }
 
 export function SiteFooter() {
+  const footer = useSection("footer");
+  const settings = useSection("settings");
+  const social = [
+    { label: "Instagram", href: settings.instagram },
+    { label: "X", href: settings.x },
+    { label: "LinkedIn", href: settings.linkedin },
+  ];
   return (
     <footer className="bg-footer text-white">
       <div className="mx-auto max-w-[1160px] px-[clamp(20px,3vw,40px)] pt-[clamp(44px,5vw,60px)]">
@@ -89,20 +97,20 @@ export function SiteFooter() {
               <img src="/assets/vytae-logo-white.svg" alt="VYTAE" width={92} height={25} className="h-[34px] w-auto" />
             </Link>
             <p className="m-0 text-[13px] leading-[1.6] text-[rgba(255,255,255,0.78)]">
-              Purposeful, science-led formulas for everyday wellness.
+              {footer.tagline}
             </p>
             <div className="flex gap-2 pt-1">
-              <a href="#" aria-label="Instagram" className={SOCIAL_LINK_CLASS}>
+              <a href={social[0].href || "#"} aria-label="Instagram" target={social[0].href ? "_blank" : undefined} rel="noopener noreferrer" className={SOCIAL_LINK_CLASS}>
                 <Stroke size={14} strokeWidth={1.7}>
                   <path d={BRAND_PATHS.instagram} />
                 </Stroke>
               </a>
-              <a href="#" aria-label="X" className={SOCIAL_LINK_CLASS}>
+              <a href={social[1].href || "#"} aria-label="X" target={social[1].href ? "_blank" : undefined} rel="noopener noreferrer" className={SOCIAL_LINK_CLASS}>
                 <Stroke size={14} strokeWidth={1.7}>
                   <path d="M5 5l14 14M19 5L5 19" />
                 </Stroke>
               </a>
-              <a href="#" aria-label="LinkedIn" className={SOCIAL_LINK_CLASS}>
+              <a href={social[2].href || "#"} aria-label="LinkedIn" target={social[2].href ? "_blank" : undefined} rel="noopener noreferrer" className={SOCIAL_LINK_CLASS}>
                 <Stroke size={14} strokeWidth={1.7}>
                   <path d={BRAND_PATHS.linkedin} />
                 </Stroke>
@@ -125,10 +133,7 @@ export function SiteFooter() {
         </div>
 
         <p className="mt-[clamp(32px,4vw,44px)] mb-0 max-w-[820px] text-[11px] leading-[1.7] text-[rgba(255,255,255,0.6)] text-pretty">
-          Food supplements should not be used as a substitute for a varied, balanced diet and a healthy lifestyle. Do not
-          exceed the recommended daily dose. Keep out of reach of children. If you are pregnant, breastfeeding, taking
-          medication or under medical supervision, consult your healthcare professional before use. These products are
-          not intended to diagnose, treat, cure or prevent any disease.
+          {footer.disclaimer}
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(255,255,255,0.12)] pt-4 pb-5 text-xs text-[rgba(255,255,255,0.66)]">

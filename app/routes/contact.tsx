@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSection } from "../lib/content";
 import { SiteShell } from "../components/layout/SiteShell";
 import { Eyebrow } from "../components/ui/Eyebrow";
 import { BRAND_PATHS } from "../components/ui/brand";
@@ -15,12 +16,14 @@ export function meta() {
   });
 }
 
-const TOPICS = ["Order", "Product", "Returns", "Partnerships", "Other"];
 const INPUT =
   "rounded-[14px] border border-line bg-mist px-4 py-3.5 text-[15px] text-ink outline-none focus:border-ink";
 
 // The enquiry form is frontend-only until the support inbox is connected. Nothing is sent yet.
 export default function ContactPage() {
+  const c = useSection("contact");
+  const settings = useSection("settings");
+  const TOPICS = c.topics;
   const [topic, setTopic] = useState("Order");
   const [sent, setSent] = useState(false);
   const showOrder = topic === "Order" || topic === "Returns";
@@ -32,12 +35,12 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 items-start gap-[clamp(40px,6vw,96px)] min-[960px]:grid-cols-2">
           <div className="flex flex-col gap-7">
             <div className="flex flex-col gap-[18px]">
-              <Eyebrow>Contact</Eyebrow>
+              <Eyebrow>{c.eyebrow}</Eyebrow>
               <Reveal as="h1" className="m-0 text-[clamp(44px,5vw,76px)] leading-none font-normal tracking-[-0.03em]">
-                We’re here to help.
+                {c.heading}
               </Reveal>
               <p className="m-0 max-w-[440px] text-lg leading-[1.6] text-ink-body">
-                Questions about an order, a product or your Batch Passport? Send us a note, or chat with us directly.
+                {c.lead}
               </p>
             </div>
 
@@ -53,8 +56,8 @@ export default function ContactPage() {
                   <Fill size={24} d={BRAND_PATHS.whatsapp} />
                 </span>
                 <span className="flex flex-col gap-1">
-                  <span className="text-lg font-semibold">Chat on WhatsApp</span>
-                  <span className="text-sm text-white/80">Real people, quick answers.</span>
+                  <span className="text-lg font-semibold">{c.whatsappTitle}</span>
+                  <span className="text-sm text-white/80">{c.whatsappNote}</span>
                 </span>
               </span>
               <span className="text-2xl">→</span>
@@ -69,8 +72,8 @@ export default function ContactPage() {
                   </Stroke>
                   Email
                 </span>
-                <a href="mailto:hello@vytae.com" className="text-base">
-                  [hello@vytae.com]
+                <a href={`mailto:${settings.email}`} className="text-base">
+                  {settings.email}
                 </a>
               </div>
               <div className="flex flex-col gap-1">
@@ -81,7 +84,7 @@ export default function ContactPage() {
                   </Stroke>
                   Response time
                 </span>
-                <span className="text-base">Within 1 business day</span>
+                <span className="text-base">{settings.responseTime}</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-ink-muted uppercase">
@@ -91,7 +94,7 @@ export default function ContactPage() {
                   </Stroke>
                   Registered office
                 </span>
-                <span className="text-base leading-normal">[Company address]</span>
+                <span className="text-base leading-normal whitespace-pre-line">{settings.address}</span>
               </div>
             </div>
           </div>
@@ -99,8 +102,8 @@ export default function ContactPage() {
           <div className="rounded-[28px] border border-line bg-white p-[clamp(24px,3vw,40px)] shadow-[0_1px_2px_rgba(27,54,93,0.05),0_32px_64px_-40px_rgba(27,54,93,0.35)]">
             {sent ? (
               <div className="flex flex-col items-start gap-4 py-10">
-                <span className="text-[32px] tracking-[-0.02em]">Thank you. We’ve got it.</span>
-                <span className="text-base leading-[1.6] text-ink-body">We’ll reply to your email within one business day.</span>
+                <span className="text-[32px] tracking-[-0.02em]">{c.successTitle}</span>
+                <span className="text-base leading-[1.6] text-ink-body">{c.successBody}</span>
                 <button
                   type="button"
                   onClick={() => setSent(false)}

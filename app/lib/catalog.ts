@@ -2,20 +2,15 @@
 // content in app/content, which the seed writes to Shopify, so the site works without a store.
 import { useEffect, useState } from "react";
 import { BATCHES, type Batch } from "../content/batches";
-import { HERO, REVIEWS } from "../content/home";
 import { POLICIES, policyHtml, type Policy } from "../content/policies";
 import { PRODUCTS, SHOP_BANNERS, type Product } from "../content/products";
 import { FEATURED, HOME_ARTICLE_SLUGS, MORE_SLUGS, POSTS, articleBodyHtml, type Post } from "../content/science";
+import { previewOn } from "./content";
 import { storefrontEnabled, storefrontQuery } from "./shopify/storefront";
 
 export type { Batch, Post, Product };
 
-export type HeroSlide = { eyebrow: string; headline: string; lead: string; image: string; mobileImage?: string; alt: string };
-
-// The phone crop belongs to the stock hero picture. A slide uses it when its image is that picture, wherever it is hosted.
-const mobileArt = (image: string) => (image.includes("hero-night-e") ? HERO.mobileImage : undefined);
 export type ShopBannerSlide = (typeof SHOP_BANNERS)[number];
-export type Testimonial = { quote: string; name: string; product: string };
 export type TocItem = { id: string; label: string };
 export type ArticleView = { post: Post; html: string; toc: TocItem[]; more: Post[] };
 export type PolicyView = { title: string; html: string; toc: TocItem[] };
@@ -30,11 +25,6 @@ type ProductNode = {
   images: { nodes: { url: string }[] };
   collections: { nodes: { handle: string; title: string }[] };
   content: { value: string } | null;
-};
-
-type MetaobjectNode = {
-  handle: string;
-  fields: { key: string; value: string | null; reference: { image?: { url: string } } | null }[];
 };
 
 type ArticleNode = {
@@ -55,15 +45,6 @@ const PRODUCTS_QUERY = `{
       images(first: 10) { nodes { url } }
       collections(first: 10) { nodes { handle title } }
       content: metafield(namespace: "vytae", key: "content") { value }
-    }
-  }
-}`;
-
-const METAOBJECTS_QUERY = `query Metaobjects($type: String!) {
-  metaobjects(type: $type, first: 50) {
-    nodes {
-      handle
-      fields { key value reference { ... on MediaImage { image { url } } } }
     }
   }
 }`;
@@ -111,21 +92,6 @@ function once<T>(load: () => Promise<T>): () => Promise<T> {
   };
 }
 
-const field = (node: MetaobjectNode, key: string) => node.fields.find((f) => f.key === key)?.value ?? "";
-const fileUrl = (node: MetaobjectNode, key: string) => node.fields.find((f) => f.key === key)?.reference?.image?.url ?? "";
-
-// Active entries in sort order. An entry without an active flag counts as active.
-function activeInOrder(nodes: MetaobjectNode[]): MetaobjectNode[] {
-  return nodes
-    .filter((n) => field(n, "active") !== "false")
-    .sort((a, b) => Number(field(a, "sort")) - Number(field(b, "sort")));
-}
-
-async function metaobjects(type: string): Promise<MetaobjectNode[]> {
-  const data = await storefrontQuery<{ metaobjects: { nodes: MetaobjectNode[] } }>(METAOBJECTS_QUERY, { type });
-  return data.metaobjects.nodes;
-}
-
 // Products keep the order of the content file, which is the order the design shows them in.
 const PRODUCT_ORDER = PRODUCTS.map((p) => p.handle);
 const productRank = (product: Product) => {
@@ -153,8 +119,38 @@ function toProduct(node: ProductNode): Product | null {
 export const loadCatalog = once(async (): Promise<Product[]> => {
   if (!storefrontEnabled) return PRODUCTS;
   const data = await storefrontQuery<{ products: { nodes: ProductNode[] } }>(PRODUCTS_QUERY);
-  return data.products.nodes.flatMap((node) => toProduct(node) ?? []).sort((a, b) => productRank(a) - productRank(b));
+  const products = data.products.nodes.flatMap((node) => toProduct(node) ?? []).sort((a, b) => productRank(a) - productRank(b));
+  return typeof window !== "undefined" && previewOn() ? withProductDrafts(products) : products;
 });
+
+// Draft preview for a signed-in admin: product content drafts replace the published copy.
+async function withProductDrafts(products: Product[]): Promise<Product[]> {
+  const res = await fetch("/api/admin/preview", { credentials: "same-origin" }).catch(() => null);
+  if (!res?.ok) return products;
+  const { products: drafts } = (await res.json()) as { products: Record<string, Partial<Product>> };
+  return products.map((p) => (drafts[p.handle] ? { ...p, ...drafts[p.handle], handle: p.handle, name: p.name, price: p.price, images: p.images, categories: p.categories } : p));
+}
+
+// Page data baked in at build, refreshed from Shopify once the page is open, so a publish shows on the next visit
+// without a rebuild. Returns the baked data until the fresh copy arrives, or if it fails.
+export function useLive<T>(baked: T, load: () => Promise<T>): T {
+  const [state, setState] = useState({ baked, value: baked });
+  const value = state.baked === baked ? state.value : baked;
+  useEffect(() => {
+    if (!storefrontEnabled) return undefined;
+    let current = true;
+    load()
+      .then((fresh) => {
+        if (current) setState({ baked, value: fresh });
+      })
+      .catch(() => {});
+    return () => {
+      current = false;
+    };
+    // load is a module-level loader; the effect only needs to rerun for new baked data.
+  }, [baked]);
+  return value;
+}
 
 // Product list for components that run in the browser (the bag). Null until the catalog has loaded.
 export function useCatalog(): Product[] | null {
@@ -175,41 +171,6 @@ export function useCatalog(): Product[] | null {
   }, []);
   return products;
 }
-
-export const loadHero = once(async (): Promise<HeroSlide[]> => {
-  if (!storefrontEnabled) {
-    return [{ eyebrow: HERO.eyebrow, headline: HERO.headline, lead: HERO.lead, image: HERO.image, mobileImage: HERO.mobileImage, alt: HERO.alt }];
-  }
-  return activeInOrder(await metaobjects("hero_slide")).map((n) => ({
-    eyebrow: field(n, "eyebrow"),
-    headline: field(n, "headline"),
-    lead: field(n, "lead"),
-    image: fileUrl(n, "image"),
-    mobileImage: fileUrl(n, "image_mobile") || mobileArt(fileUrl(n, "image")),
-    alt: field(n, "image_alt"),
-  }));
-});
-
-export const loadShopBanners = once(async (): Promise<ShopBannerSlide[]> => {
-  if (!storefrontEnabled) return SHOP_BANNERS;
-  return activeInOrder(await metaobjects("shop_banner")).map((n) => ({
-    eyebrow: field(n, "eyebrow"),
-    title: field(n, "title"),
-    body: field(n, "body"),
-    cta: field(n, "cta"),
-    href: field(n, "href"),
-    img: fileUrl(n, "image"),
-  }));
-});
-
-export const loadTestimonials = once(async (): Promise<Testimonial[]> => {
-  if (!storefrontEnabled) return REVIEWS;
-  return activeInOrder(await metaobjects("testimonial")).map((n) => ({
-    quote: field(n, "quote"),
-    name: field(n, "name"),
-    product: field(n, "product"),
-  }));
-});
 
 const POST_ORDER = [FEATURED.slug, ...POSTS.map((p) => p.slug)];
 
@@ -300,11 +261,12 @@ export async function loadPolicy(key: Policy["key"]): Promise<PolicyView | null>
 }
 
 // Batch passports are keyed by their lowercase code in Shopify. The record holds the whole passport.
+// Batch passports are site content entries named batch-<code>, edited in the admin.
 export async function loadBatch(code: string): Promise<Batch | null> {
   if (!storefrontEnabled) return BATCHES[code] ?? null;
   const data = await storefrontQuery<{ metaobject: { fields: { key: string; value: string | null }[] } | null }>(BATCH_QUERY, {
-    handle: { type: "batch_passport", handle: code.toLowerCase() },
+    handle: { type: "site_content", handle: `batch-${code.toLowerCase()}` },
   });
-  const record = data.metaobject?.fields.find((f) => f.key === "record")?.value;
+  const record = data.metaobject?.fields.find((f) => f.key === "data")?.value;
   return record ? (JSON.parse(record) as Batch) : null;
 }

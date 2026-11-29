@@ -4,10 +4,10 @@
 import { readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { BATCHES } from "../app/content/batches.ts";
-import { HERO, REVIEWS } from "../app/content/home.ts";
+import { SECTION_LIST } from "../app/content/sections.ts";
 import { escapeHtml } from "../app/content/html.ts";
 import { POLICIES, policyHtml } from "../app/content/policies.ts";
-import { PRODUCTS, SHOP_BANNERS } from "../app/content/products.ts";
+import { PRODUCTS } from "../app/content/products.ts";
 import { FEATURED, POSTS, articleBodyHtml } from "../app/content/science.ts";
 
 const DOMAIN = process.env.VITE_SHOPIFY_DOMAIN ?? "";
@@ -147,58 +147,18 @@ async function waitForFileUrl(id: string): Promise<string> {
 }
 
 // Definitions. Storefront read access is set here, so the site can read these fields.
+// The draft copy of a product's content is admin-only, so the Storefront cannot read it.
 const METAFIELD_DEFINITIONS = [
-  { ownerType: "PRODUCT", key: "content", name: "Product content", type: "json" },
-  { ownerType: "ARTICLE", key: "read_time", name: "Read time", type: "single_line_text_field" },
+  { ownerType: "PRODUCT", key: "content", name: "Product content", type: "json", storefront: "PUBLIC_READ" },
+  { ownerType: "PRODUCT", key: "content_draft", name: "Product content (draft)", type: "json", storefront: "NONE" },
+  { ownerType: "ARTICLE", key: "read_time", name: "Read time", type: "single_line_text_field", storefront: "PUBLIC_READ" },
 ];
 
+// Site copy edited in the admin. Published content is public so the site can read it in the browser. Drafts are not.
+// Each entry holds one section as JSON. Batch passports live here too, under handles starting "batch-".
 const METAOBJECT_DEFINITIONS = [
-  {
-    type: "hero_slide",
-    name: "Hero slide",
-    fields: [
-      { key: "eyebrow", name: "Eyebrow", type: "single_line_text_field" },
-      { key: "headline", name: "Headline", type: "single_line_text_field" },
-      { key: "lead", name: "Lead", type: "multi_line_text_field" },
-      { key: "image", name: "Image", type: "file_reference" },
-      { key: "image_alt", name: "Image alt text", type: "single_line_text_field" },
-      { key: "sort", name: "Sort order", type: "number_integer" },
-      { key: "active", name: "Active", type: "boolean" },
-    ],
-  },
-  {
-    type: "shop_banner",
-    name: "Shop banner",
-    fields: [
-      { key: "eyebrow", name: "Eyebrow", type: "single_line_text_field" },
-      { key: "title", name: "Title", type: "single_line_text_field" },
-      { key: "body", name: "Body", type: "multi_line_text_field" },
-      { key: "cta", name: "Button text", type: "single_line_text_field" },
-      { key: "href", name: "Link", type: "single_line_text_field" },
-      { key: "image", name: "Image", type: "file_reference" },
-      { key: "sort", name: "Sort order", type: "number_integer" },
-      { key: "active", name: "Active", type: "boolean" },
-    ],
-  },
-  {
-    type: "testimonial",
-    name: "Testimonial",
-    fields: [
-      { key: "quote", name: "Quote", type: "multi_line_text_field" },
-      { key: "name", name: "Name", type: "single_line_text_field" },
-      { key: "product", name: "Product", type: "single_line_text_field" },
-      { key: "sort", name: "Sort order", type: "number_integer" },
-    ],
-  },
-  {
-    type: "batch_passport",
-    name: "Batch passport",
-    fields: [
-      { key: "code", name: "Batch code", type: "single_line_text_field" },
-      { key: "product", name: "Product handle", type: "single_line_text_field" },
-      { key: "record", name: "Passport record", type: "json" },
-    ],
-  },
+  { type: "site_content", name: "Site content", storefront: "PUBLIC_READ", fields: [{ key: "data", name: "Content", type: "json" }] },
+  { type: "site_content_draft", name: "Site content (draft)", storefront: "NONE", fields: [{ key: "data", name: "Content", type: "json" }] },
 ];
 
 async function ensureDefinitions(): Promise<void> {
@@ -222,7 +182,7 @@ async function ensureDefinitions(): Promise<void> {
           key: def.key,
           type: def.type,
           ownerType: def.ownerType,
-          access: { storefront: "PUBLIC_READ" },
+          access: { storefront: def.storefront },
         },
       },
     );
@@ -244,7 +204,7 @@ async function ensureDefinitions(): Promise<void> {
         def: {
           type: def.type,
           name: def.name,
-          access: { storefront: "PUBLIC_READ" },
+          access: { storefront: def.storefront },
           fieldDefinitions: def.fields.map((f) => ({ key: f.key, name: f.name, type: f.type })),
         },
       },
@@ -482,81 +442,36 @@ async function upsertEntry(type: string, handle: string, fields: Record<string, 
   failOnUserErrors(data.metaobjectUpsert, `${type} ${handle}`);
 }
 
-async function imageFileFor(type: string, handle: string, path: string, alt: string): Promise<string> {
-  const current = await gql(`query($h: MetaobjectHandleInput!) { metaobjectByHandle(handle: $h) { fields { key value } } }`, {
-    h: { type, handle },
-  });
-  const existing: string | undefined = current.metaobjectByHandle?.fields.find((f: Data) => f.key === "image")?.value;
-  if (existing) return existing;
-  const id = await createFile(path, alt);
-  await waitForFileUrl(id);
-  return id;
-}
-
-async function seedHero(): Promise<void> {
-  const image = await imageFileFor("hero_slide", "home-hero", HERO.image, HERO.alt);
-  await upsertEntry("hero_slide", "home-hero", {
-    eyebrow: HERO.eyebrow,
-    headline: HERO.headline,
-    lead: HERO.lead,
-    image,
-    image_alt: HERO.alt,
-    sort: "1",
-    active: "true",
-  });
-  console.log("hero slide set");
-}
-
-async function seedShopBanners(): Promise<void> {
-  for (const [i, banner] of SHOP_BANNERS.entries()) {
-    const handle = `banner-${i + 1}`;
-    const image = await imageFileFor("shop_banner", handle, banner.img, banner.title);
-    await upsertEntry("shop_banner", handle, {
-      eyebrow: banner.eyebrow,
-      title: banner.title,
-      body: banner.body,
-      cta: banner.cta,
-      href: banner.href,
-      image,
-      sort: String(i + 1),
-      active: "true",
+// Site content: each section and batch passport is created with its shipped copy, as both draft and live, the first
+// time only. Entries that already exist are left alone, so a re-run never overwrites what was edited in the admin.
+async function seedSiteContent(): Promise<void> {
+  const entries: [string, unknown][] = [
+    ...SECTION_LIST.map((section): [string, unknown] => [section.key, section.defaults]),
+    ...Object.entries(BATCHES).map(([code, record]): [string, unknown] => [`batch-${code.toLowerCase()}`, record]),
+  ];
+  let created = 0;
+  for (const [handle, value] of entries) {
+    const existing = await gql(`query($h: MetaobjectHandleInput!) { metaobjectByHandle(handle: $h) { id } }`, {
+      h: { type: "site_content", handle },
     });
+    if (existing.metaobjectByHandle) continue;
+    const data = JSON.stringify(value);
+    await upsertEntry("site_content", handle, { data });
+    await upsertEntry("site_content_draft", handle, { data });
+    created += 1;
   }
-  console.log(`shop banners set: ${SHOP_BANNERS.length}`);
+  console.log(`site content: ${created} created, ${entries.length - created} already there`);
 }
 
-async function seedTestimonials(): Promise<void> {
-  for (const [i, review] of REVIEWS.entries()) {
-    await upsertEntry("testimonial", `testimonial-${String(i + 1).padStart(2, "0")}`, {
-      quote: review.quote,
-      name: review.name,
-      product: review.product,
-      sort: String(i + 1),
-    });
-  }
-  console.log(`testimonials set: ${REVIEWS.length}`);
-}
-
-// Batch passports: the lookup key is the lowercase code. The record holds the whole passport.
-async function seedBatches(): Promise<void> {
-  for (const [code, record] of Object.entries(BATCHES)) {
-    await upsertEntry("batch_passport", code.toLowerCase(), {
-      code,
-      product: record.key,
-      record: JSON.stringify(record),
-    });
-  }
-  console.log(`batch passports set: ${Object.keys(BATCHES).length}`);
-}
-
+// SEED_ONLY=content sets up the admin's content types and fills any missing sections, without touching the catalog.
+const contentOnly = process.env.SEED_ONLY === "content";
 await ensureDefinitions();
-await seedProducts();
-await seedInventory();
-await seedCollections();
-await seedArticles();
-await seedPolicies();
-await seedHero();
-await seedShopBanners();
-await seedTestimonials();
-await seedBatches();
+if (!contentOnly) {
+  await seedProducts();
+  await seedInventory();
+  await seedCollections();
+  await seedArticles();
+  await seedPolicies();
+}
+await seedSiteContent();
 console.log("seed complete");

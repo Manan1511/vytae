@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import type { Testimonial } from "../../lib/catalog";
+import { useSection } from "../../lib/content";
 import { Reveal } from "../../lib/motion";
 import { Eyebrow } from "../ui/Eyebrow";
 import { SlideDot } from "../ui/SlideDot";
@@ -59,7 +59,9 @@ function ReviewCard({
 }
 
 // Desktop: three reviews rotate with a fade. Mobile: all reviews in a snap-scroll row.
-export function Reviews({ reviews }: { reviews: Testimonial[] }) {
+export function Reviews() {
+  const c = useSection("home-testimonials");
+  const reviews = c.reviews;
   const count = reviews.length;
   const [rv, setRv] = useState(0);
   const [fade, setFade] = useState(false);
@@ -100,14 +102,14 @@ export function Reviews({ reviews }: { reviews: Testimonial[] }) {
       />
       <div className="relative mx-auto max-w-[1320px] px-10">
         <div className="mb-[clamp(36px,4vw,56px)] flex flex-col items-center gap-4 text-center">
-          <Eyebrow centered>Testimonials</Eyebrow>
+          <Eyebrow centered>{c.eyebrow}</Eyebrow>
           <Reveal as="h2" className="m-0 text-[clamp(36px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.025em] text-balance">
-            Nights, as our customers tell it.
+            {c.heading}
           </Reveal>
           <Reveal className="flex items-center gap-2.5 text-sm text-ink-body">
             <span className="flex gap-0.5 text-base tracking-[1px] text-ink">★★★★★</span>
             <span>
-              <strong className="font-semibold text-ink">[4.8]</strong> average · [000] reviews
+              <strong className="font-semibold text-ink">{c.rating}</strong> average · {c.count} reviews
             </span>
           </Reveal>
         </div>

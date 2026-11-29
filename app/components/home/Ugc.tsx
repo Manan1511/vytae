@@ -1,27 +1,29 @@
-import { UGC } from "../../content/home";
+import { useSection } from "../../lib/content";
 import { Reveal } from "../../lib/motion";
 import { Eyebrow } from "../ui/Eyebrow";
 import { Fill } from "../ui/icons";
 
 // Video tiles have no media yet, so they render as framed placeholders until creator content is supplied.
 export function Ugc() {
+  const c = useSection("home-ugc");
   return (
     <section id="ugc" data-screen-label="UGC videos" className="mx-auto max-w-[1320px] px-10 pb-[clamp(80px,10vw,128px)]">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-4">
-          <Eyebrow>From our community</Eyebrow>
+          <Eyebrow>{c.eyebrow}</Eyebrow>
           <Reveal as="h2" className="m-0 text-[clamp(36px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.025em] text-balance">
-            Real rituals, real nights.
+            {c.heading}
           </Reveal>
         </div>
-        <a href="#" className="border-b border-ink pb-0.5 text-[13px] font-semibold whitespace-nowrap">
-          Share yours @vytae
+        <a href={c.linkHref || "#"} className="border-b border-ink pb-0.5 text-[13px] font-semibold whitespace-nowrap">
+          {c.linkLabel}
         </a>
       </div>
 
       <div role="region" aria-label="Customer videos" tabIndex={0} className="no-scrollbar grid auto-cols-[minmax(220px,1fr)] grid-flow-col snap-x snap-mandatory gap-4 overflow-x-auto">
-        {UGC.map((u, i) => (
+        {c.items.map((u, i) => (
           <Reveal key={i} className="relative aspect-[9/16] snap-start overflow-hidden rounded-[20px] bg-frost">
+            {u.poster && <img src={u.poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(180deg,rgba(30,62,106,0)_0%,rgba(30,62,106,0.75)_100%)]"

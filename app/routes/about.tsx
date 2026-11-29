@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { SiteShell } from "../components/layout/SiteShell";
 import { Eyebrow } from "../components/ui/Eyebrow";
+import { useSection } from "../lib/content";
 import { Reveal } from "../lib/motion";
 import { seoMeta } from "../lib/seo";
 
@@ -20,28 +21,14 @@ const TONES = [
   [246, 178, 107],
 ];
 
-const VALUES = [
-  { n: "01", t: "Trust", d: "Clear labels, honest language and a Batch Passport behind every batch." },
-  {
-    n: "02",
-    t: "Science",
-    d: "Ingredients chosen for a defined role, in forms and amounts with a reason behind them.",
-  },
-  { n: "03", t: "Ritual", d: "Simple steps designed to fit into the routines you already have." },
-];
-
-const STEPS = [
-  { n: "01", t: "Formulate", d: "Every ingredient earns its place." },
-  { n: "02", t: "Source", d: "Raw materials from qualified suppliers." },
-  { n: "03", t: "Make & test", d: "Produced and checked against defined specifications." },
-  { n: "04", t: "Trace", d: "Each batch recorded and linked to its Batch Passport." },
-];
-
 export default function AboutPage() {
   const rowRef = useRef<HTMLDivElement>(null);
   const [scrollLit, setScrollLit] = useState(0);
   const [hover, setHover] = useState(0);
   const [narrow, setNarrow] = useState(false);
+  const c = useSection("about");
+  const VALUES = c.values.map((v, i) => ({ ...v, n: String(i + 1).padStart(2, "0") }));
+  const STEPS = c.steps.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, "0") }));
 
   // Values light up as the row scrolls into view, and when hovered.
   useEffect(() => {
@@ -69,41 +56,36 @@ export default function AboutPage() {
     <SiteShell variant="solid" active="About">
       <section data-screen-label="Intro" className="mx-auto max-w-[1320px] px-10 pt-[clamp(56px,7vw,104px)] pb-[clamp(48px,6vw,80px)]">
         <div className="flex max-w-[980px] flex-col gap-5">
-          <Eyebrow>About VYTAE</Eyebrow>
+          <Eyebrow>{c.eyebrow}</Eyebrow>
           <Reveal as="h1" className="m-0 text-[clamp(44px,6vw,92px)] leading-none font-normal tracking-[-0.035em] text-balance">
-            We believe wellness should be easy to trust.
+            {c.heading}
           </Reveal>
           <p className="m-0 max-w-[600px] text-[19px] leading-[1.6] text-pretty text-ink-body">
-            VYTAE makes considered supplements for everyday rituals: clearly formulated, carefully made and traceable down
-            to the batch.
+            {c.lead}
           </p>
         </div>
       </section>
 
       <section data-screen-label="Image" className="px-3">
         <div className="relative mx-auto aspect-[16/7] w-full max-w-[1480px] min-h-[300px] overflow-hidden rounded-[28px] bg-frost">
-          <img src="/assets/life-group.webp" alt="" data-parallax className="absolute inset-0 h-full w-full object-cover" />
+          <img src={c.image} alt="" data-parallax className="absolute inset-0 h-full w-full object-cover" />
         </div>
       </section>
 
       <section data-screen-label="Story" className="mx-auto max-w-[1320px] px-10 py-[clamp(80px,10vw,128px)]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-[clamp(32px,6vw,96px)]">
           <div className="flex flex-col gap-4">
-            <Eyebrow>Our story</Eyebrow>
+            <Eyebrow>{c.storyEyebrow}</Eyebrow>
             <Reveal as="h2" className="m-0 text-[clamp(36px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.025em] text-balance">
-              Why we started VYTAE.
+              {c.storyHeading}
             </Reveal>
           </div>
           <div className="flex flex-col gap-5 text-[17px] leading-[1.7] text-ink-body">
-            <p className="m-0">
-              Choosing a supplement shouldn’t require a chemistry degree. Too often, labels are crowded, claims are loud and
-              it’s hard to know what’s actually inside.
-            </p>
-            <p className="m-0">
-              We started VYTAE to do the opposite: fewer, purposeful ingredients; plain-language labels; and a Batch Passport
-              on every pack so you can see exactly where your batch came from.
-            </p>
-            <p className="m-0">Our first ritual is sleep. It won’t be our last. [Founder story: to be confirmed.]</p>
+            {c.story.map((paragraph, i) => (
+              <p key={i} className="m-0">
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </section>
@@ -111,9 +93,9 @@ export default function AboutPage() {
       <section id="values" data-screen-label="Values" className="px-3 pb-[clamp(80px,10vw,128px)]">
         <div className="relative mx-auto max-w-[1320px] overflow-hidden rounded-[32px] bg-[linear-gradient(160deg,#21406f_0%,#2a4c7c_45%,#3a6aa3_100%)] px-[clamp(24px,5vw,72px)] py-[clamp(48px,6vw,88px)] text-white">
           <div className="relative flex flex-col gap-4">
-            <Eyebrow tone="light">Our values</Eyebrow>
+            <Eyebrow tone="light">{c.valuesEyebrow}</Eyebrow>
             <Reveal as="h2" className="m-0 text-[clamp(36px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.025em]">
-              What we stand for.
+              {c.valuesHeading}
             </Reveal>
           </div>
           <div
@@ -122,8 +104,8 @@ export default function AboutPage() {
           >
             {VALUES.map((v, i) => {
               const on = i < lit;
-              const c = TONES[i].join(",");
-              const next = (TONES[i + 1] ?? TONES[i]).join(",");
+              const tone = TONES[i % TONES.length].join(",");
+              const next = (TONES[(i + 1) % TONES.length] ?? TONES[i % TONES.length]).join(",");
               const fraction = Math.min(1, Math.max(0, lit - (i + 1)));
               return (
                 <Fragment key={v.n}>
@@ -135,10 +117,10 @@ export default function AboutPage() {
                     <div
                       className="flex aspect-square w-[clamp(140px,13vw,176px)] flex-col items-center justify-center gap-3 rounded-full border-[1.5px] transition-[border-color,box-shadow,background,transform] duration-[800ms] ease-soft"
                       style={{
-                        borderColor: on ? `rgba(${c},0.95)` : "rgba(255,255,255,0.22)",
-                        background: `radial-gradient(circle, ${on ? `rgba(${c},0.16)` : "rgba(255,255,255,0.03)"} 0%, rgba(255,255,255,0) 70%)`,
+                        borderColor: on ? `rgba(${tone},0.95)` : "rgba(255,255,255,0.22)",
+                        background: `radial-gradient(circle, ${on ? `rgba(${tone},0.16)` : "rgba(255,255,255,0.03)"} 0%, rgba(255,255,255,0) 70%)`,
                         boxShadow: on
-                          ? `0 0 36px rgba(${c},0.55), 0 0 90px rgba(${c},0.18), inset 0 0 40px rgba(${c},0.25)`
+                          ? `0 0 36px rgba(${tone},0.55), 0 0 90px rgba(${tone},0.18), inset 0 0 40px rgba(${tone},0.25)`
                           : "none",
                         transform: on ? "scale(1)" : "scale(0.96)",
                       }}
@@ -168,7 +150,7 @@ export default function AboutPage() {
                         style={{
                           width: narrow ? "100%" : `${fraction * 100}%`,
                           height: narrow ? `${fraction * 100}%` : "100%",
-                          background: `linear-gradient(${dir}, rgb(${c}), rgb(${next}))`,
+                          background: `linear-gradient(${dir}, rgb(${tone}), rgb(${next}))`,
                           boxShadow: `0 0 10px rgb(${next})`,
                         }}
                       />
@@ -184,13 +166,13 @@ export default function AboutPage() {
       <section data-screen-label="Process" className="mx-auto max-w-[1320px] px-10 pb-[clamp(80px,10vw,128px)]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-[clamp(32px,5vw,72px)]">
           <div className="relative aspect-[4/5] max-h-[620px] overflow-hidden rounded-3xl bg-frost">
-            <img src="/assets/test-tubes.webp" alt="" loading="lazy" data-parallax className="absolute inset-0 h-full w-full object-cover" />
+            <img src={c.processImage} alt="" loading="lazy" data-parallax className="absolute inset-0 h-full w-full object-cover" />
           </div>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4">
-              <Eyebrow>How we work</Eyebrow>
+              <Eyebrow>{c.processEyebrow}</Eyebrow>
               <Reveal as="h2" className="m-0 text-[clamp(36px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.025em]">
-                From formula to front door.
+                {c.processHeading}
               </Reveal>
             </div>
             <div className="flex flex-col">
@@ -210,19 +192,19 @@ export default function AboutPage() {
 
       <section data-screen-label="CTA" className="mx-auto max-w-[1320px] px-10 pb-[clamp(80px,10vw,128px)] text-center">
         <div className="flex flex-col items-center gap-[22px]">
-          <Eyebrow centered>Get started</Eyebrow>
+          <Eyebrow centered>{c.ctaEyebrow}</Eyebrow>
           <Reveal as="h2" className="m-0 text-[clamp(40px,4.6vw,64px)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
-            Start your VYTAE ritual.
+            {c.ctaHeading}
           </Reveal>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               to="/shop"
               className="rounded-full bg-[linear-gradient(180deg,#24497a_0%,#26497a_100%)] px-7 py-[15px] text-[15px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_12px_24px_-14px_rgba(30,62,106,0.7)] hover:brightness-110"
             >
-              Shop the collection
+              {c.ctaPrimary}
             </Link>
             <Link to="/science" className="rounded-full border border-ink px-7 py-3.5 text-[15px] font-semibold text-ink hover:bg-frost">
-              Read the science
+              {c.ctaSecondary}
             </Link>
           </div>
         </div>

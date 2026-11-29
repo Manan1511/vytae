@@ -8,7 +8,7 @@ import { Science } from "../components/home/Science";
 import { Standard } from "../components/home/Standard";
 import { Ugc } from "../components/home/Ugc";
 import { SiteShell } from "../components/layout/SiteShell";
-import { homeArticles, loadCatalog, loadHero, loadPosts, loadTestimonials } from "../lib/catalog";
+import { homeArticles, loadCatalog, loadPosts, useLive } from "../lib/catalog";
 import { organizationLd, seoMeta, websiteLd } from "../lib/seo";
 
 export function meta() {
@@ -21,25 +21,24 @@ export function meta() {
 }
 
 export async function loader() {
-  const [products, hero, reviews, posts] = await Promise.all([
-    loadCatalog(),
-    loadHero(),
-    loadTestimonials(),
-    loadPosts(),
-  ]);
-  return { products, hero, reviews, articles: homeArticles(posts) };
+  const [products, posts] = await Promise.all([loadCatalog(), loadPosts()]);
+  return { products, articles: homeArticles(posts) };
 }
 
+const loadHomeArticles = async () => homeArticles(await loadPosts());
+
 export default function Home() {
-  const { products, hero, reviews, articles } = useLoaderData<typeof loader>();
+  const data = useLoaderData<typeof loader>();
+  const products = useLive(data.products, loadCatalog);
+  const articles = useLive(data.articles, loadHomeArticles);
   return (
     <SiteShell>
-      <Hero slides={hero} />
+      <Hero />
       <Marquee />
       <Standard />
       <Collection products={products} />
       <Passport />
-      <Reviews reviews={reviews} />
+      <Reviews />
       <Science articles={articles} />
       <Ugc />
     </SiteShell>

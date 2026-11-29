@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLoaderData } from "react-router";
+import { useSection } from "../lib/content";
 import { SiteShell } from "../components/layout/SiteShell";
 import { ComingSoonCard, ShopCard } from "../components/shop/ShopGrid";
 import { BRAND_PATHS } from "../components/ui/brand";
 import { Fill, Stroke } from "../components/ui/icons";
 import { trackViewItemList } from "../lib/analytics";
 import { seoMeta } from "../lib/seo";
-import { loadCatalog } from "../lib/catalog";
+import { loadCatalog, useLive } from "../lib/catalog";
 import { Reveal } from "../lib/motion";
 
 export async function loader() {
@@ -37,6 +38,7 @@ const SORTS = [
 ] as const;
 type Sort = (typeof SORTS)[number]["value"];
 
+// Icons for the assurances, in order. Their titles and text are edited in the admin (Shop page).
 const ASSURANCES = [
   {
     title: "Secure online payments",
@@ -80,7 +82,8 @@ const ASSURANCES = [
 ];
 
 export default function ShopPage() {
-  const { products } = useLoaderData<typeof loader>();
+  const c = useSection("shop");
+  const products = useLive(useLoaderData<typeof loader>().products, loadCatalog);
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("featured");
@@ -115,10 +118,10 @@ export default function ShopPage() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-2.5">
             <Reveal as="h1" className="m-0 text-[clamp(36px,3.6vw,52px)] leading-[1.04] font-normal tracking-[-0.025em]">
-              Shop VYTAE
+              {c.heading}
             </Reveal>
             <Reveal as="p" className="m-0 max-w-[440px] text-base leading-[1.55] text-ink-body">
-              Considered formulas, tested batch by batch.
+              {c.lead}
             </Reveal>
           </div>
           <label
@@ -191,10 +194,10 @@ export default function ShopPage() {
         className="mx-auto max-w-[1320px] px-[clamp(20px,3vw,40px)] pb-[clamp(80px,10vw,120px)]"
       >
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-7 border-t border-line-soft pt-10">
-          {ASSURANCES.map((a) => (
-            <Reveal key={a.title} className="flex flex-col gap-2.5">
+          {c.assurances.map((a, i) => (
+            <Reveal key={i} className="flex flex-col gap-2.5">
               <span className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[rgba(27,54,93,0.12)] bg-[rgba(255,255,255,0.8)]">
-                {a.icon}
+                {ASSURANCES[i % ASSURANCES.length].icon}
               </span>
               <span className="text-[17px] font-semibold">{a.title}</span>
               <span className="text-sm leading-[1.55] text-ink-soft">{a.body}</span>

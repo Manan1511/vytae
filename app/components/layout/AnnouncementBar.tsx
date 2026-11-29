@@ -1,10 +1,16 @@
+import { useSection } from "../../lib/content";
+
 export function AnnouncementBar() {
+  const bar = useSection("announcement");
+  if (!bar.active || !bar.text) return null;
   return (
     <section aria-label="Announcement" className="flex items-center justify-center gap-1.5 bg-frost px-4 py-[7px] text-center text-xs font-medium tracking-[0.02em] text-ink">
-      <span>Get [10]% off your first order with code [WELCOME10].</span>
-      <a href="/shop" className="whitespace-nowrap font-semibold text-ink underline underline-offset-[3px]">
-        Shop now →
-      </a>
+      <span>{bar.text}</span>
+      {bar.linkLabel && bar.linkHref && (
+        <a href={bar.linkHref} className="whitespace-nowrap font-semibold text-ink underline underline-offset-[3px]">
+          {bar.linkLabel}
+        </a>
+      )}
     </section>
   );
 }

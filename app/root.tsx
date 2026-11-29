@@ -1,7 +1,8 @@
 import { useEffect, type ReactNode } from "react";
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, type LinkDescriptor } from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLoaderData, useLocation, type LinkDescriptor } from "react-router";
 import { initAnalytics, trackPageView } from "./lib/analytics";
 import { CartProvider } from "./lib/cart";
+import { SiteContentProvider, loadSiteContent } from "./lib/content";
 import { MotionFx } from "./lib/motion";
 import "@fontsource/hanken-grotesk/400.css";
 import "@fontsource/hanken-grotesk/500.css";
@@ -49,12 +50,21 @@ function PageTracking() {
   return null;
 }
 
+// Published site copy, read at build so it is in each page's HTML. The provider refreshes it in the browser.
+export async function loader() {
+  const content = await loadSiteContent().catch(() => ({}));
+  return { content };
+}
+
 export default function App() {
+  const { content } = useLoaderData<typeof loader>();
   return (
-    <CartProvider>
-      <PageTracking />
-      <MotionFx />
-      <Outlet />
-    </CartProvider>
+    <SiteContentProvider baked={content}>
+      <CartProvider>
+        <PageTracking />
+        <MotionFx />
+        <Outlet />
+      </CartProvider>
+    </SiteContentProvider>
   );
 }

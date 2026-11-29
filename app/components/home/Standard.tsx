@@ -2,37 +2,11 @@ import { useEffect, useRef, type RefObject } from "react";
 import { Link } from "react-router";
 import { Reveal } from "../../lib/motion";
 import { drawOrb, ORB, type Palette } from "../../lib/orb";
+import { useSection } from "../../lib/content";
 import { Eyebrow } from "../ui/Eyebrow";
 
 const ORB_SEQUENCE: Palette[] = [ORB.lilac, ORB.teal, ORB.coral, ORB.dusk, ORB.rose];
 const ORB_PHASE = 9;
-
-const LEFT = [
-  {
-    n: "01",
-    title: "Purposeful Formulations",
-    body: "Evidence-backed ingredients, in forms your body absorbs, at doses that matter.",
-  },
-  {
-    n: "02",
-    title: "Ingredients Sourced by Vytae",
-    body: "We buy every ingredient ourselves, from trusted global suppliers, to our own purity standards.",
-  },
-];
-
-const RIGHT = [
-  {
-    n: "03",
-    title: "Tested for Purity & Safety",
-    body: "Every batch is checked by NABL-accredited labs before it reaches you.",
-  },
-  {
-    n: "04",
-    title: "Radical transparency, every batch",
-    body: "Enter the batch number on your pack to trace its journey, source to shelf.",
-    link: true,
-  },
-];
 
 // Animated orb: cycles palettes, rotates, and pauses off-screen. Reduced motion draws one static frame.
 function useOrbCanvas(canvasRef: RefObject<HTMLCanvasElement | null>, sequence: Palette[], phase: number) {
@@ -66,13 +40,13 @@ function StandardItem({
   n,
   title,
   body,
-  link,
+  linkLabel,
   side,
 }: {
   n: string;
   title: string;
   body: string;
-  link?: boolean;
+  linkLabel?: string;
   side: "left" | "right";
 }) {
   const alignment =
@@ -88,9 +62,9 @@ function StandardItem({
         {title}
       </span>
       <span className="max-w-[340px] text-base leading-[1.6] text-pretty text-ink-soft">{body}</span>
-      {link && (
+      {linkLabel && (
         <Link to="/batch" className="border-b border-ink pb-0.5 text-[13px] font-semibold">
-          Check your Batch Passport →
+          {linkLabel}
         </Link>
       )}
     </Reveal>
@@ -100,6 +74,10 @@ function StandardItem({
 export function Standard() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useOrbCanvas(canvasRef, ORB_SEQUENCE, ORB_PHASE);
+  const content = useSection("home-standard");
+  const items = content.items.map((item, i) => ({ ...item, n: String(i + 1).padStart(2, "0") }));
+  const left = items.slice(0, 2);
+  const right = items.slice(2);
 
   return (
     <section
@@ -107,18 +85,18 @@ export function Standard() {
       className="mx-auto max-w-[1320px] px-10 pt-[clamp(56px,6vw,88px)] pb-[clamp(80px,10vw,128px)]"
     >
       <div className="mb-[clamp(40px,5vw,64px)] flex flex-col items-center gap-[18px] text-center">
-        <Eyebrow centered>The VYTAE Standard</Eyebrow>
+        <Eyebrow centered>{content.eyebrow}</Eyebrow>
         <Reveal
           as="h2"
           className="m-0 text-[clamp(44px,6vw,88px)] leading-none font-normal tracking-[-0.03em] text-balance"
         >
-          Four checks. One standard.
+          {content.heading}
         </Reveal>
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)] items-center gap-[clamp(32px,4vw,56px)] max-[759px]:grid-cols-[minmax(0,1fr)]">
         <div className="flex flex-col gap-[clamp(40px,6vw,80px)]">
-          {LEFT.map((item) => (
+          {left.map((item) => (
             <StandardItem key={item.n} {...item} side="left" />
           ))}
         </div>
@@ -126,7 +104,7 @@ export function Standard() {
           <canvas ref={canvasRef} className="block aspect-square w-full max-w-[560px]" />
         </div>
         <div className="flex flex-col gap-[clamp(40px,6vw,80px)]">
-          {RIGHT.map((item) => (
+          {right.map((item) => (
             <StandardItem key={item.n} {...item} side="right" />
           ))}
         </div>

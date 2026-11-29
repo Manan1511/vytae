@@ -7,6 +7,7 @@ import { Reveal } from "../../lib/motion";
 import { Eyebrow } from "../ui/Eyebrow";
 import { Stroke } from "../ui/icons";
 import { addToBag } from "../../lib/cartPanel";
+import { useSection } from "../../lib/content";
 
 type CardProps = {
   productKey: string;
@@ -75,21 +76,22 @@ export function Collection({ products }: { products: Product[] }) {
   const ritual = products.find((p) => p.categories.includes("Rituals"));
   const [goal, setGoal] = useState<GoalKey>("sleep");
   const active = GOALS.find((g) => g.key === goal) ?? GOALS[0];
+  const c = useSection("home-collection");
 
   return (
     <section id="collection" data-screen-label="Collection" className="mx-auto max-w-[1320px] px-10 pb-[clamp(80px,10vw,128px)]">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-4">
-          <Eyebrow>Shop by health goal</Eyebrow>
+          <Eyebrow>{c.eyebrow}</Eyebrow>
           <Reveal as="h2" className="m-0 text-[clamp(36px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.025em]">
-            Find what your body needs.
+            {c.heading}
           </Reveal>
           <Reveal as="p" className="m-0 max-w-[520px] text-base leading-[1.6] text-ink-body">
-            Purposeful formulas for everyday health goals. Pick yours and build a routine that fits.
+            {c.lead}
           </Reveal>
         </div>
         <Link to="/shop" className="border-b border-ink pb-0.5 text-[13px] font-semibold whitespace-nowrap">
-          Shop all
+          {c.linkLabel}
         </Link>
       </div>
 

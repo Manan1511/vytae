@@ -3,27 +3,28 @@ import type { Post } from "../../lib/catalog";
 import { Reveal } from "../../lib/motion";
 import { Eyebrow } from "../ui/Eyebrow";
 import { LoopVideo } from "../ui/LoopVideo";
+import { useSection } from "../../lib/content";
 
 export function Science({ articles }: { articles: Post[] }) {
+  const c = useSection("home-science");
   return (
     <section id="science" data-screen-label="Science band" className="mx-auto max-w-[1320px] px-10 pb-[clamp(80px,10vw,128px)]">
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-stretch gap-[clamp(40px,6vw,96px)]">
         <div className="flex flex-col justify-between gap-10 py-[clamp(8px,2vw,24px)]">
-          <Eyebrow>Our Science</Eyebrow>
+          <Eyebrow>{c.eyebrow}</Eyebrow>
           <div className="flex max-w-[520px] flex-col gap-6">
             <Reveal as="h2" className="m-0 text-[clamp(40px,4.8vw,68px)] leading-none font-normal tracking-[-0.03em] text-balance">
-              Made for what your body absorbs.
+              {c.heading}
             </Reveal>
             <Reveal as="p" className="m-0 text-[17px] leading-[1.6] text-ink-body text-pretty">
-              We look at the details at every stage (the form, the dose and how it works with your body) because
-              consistency matters.
+              {c.body}
             </Reveal>
             <Reveal
               as={Link}
               to="/science"
               className="inline-flex items-center gap-4 self-start rounded-full bg-ink py-1.5 pr-1.5 pl-[26px] text-[15px] font-semibold text-white hover:bg-ink-hover"
             >
-              Discover
+              {c.buttonLabel}
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(255,255,255,0.16)]">
                 <svg width={12} height={12} viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
                   <path d="M8 5v14l11-7z" />
