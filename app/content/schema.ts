@@ -7,7 +7,9 @@ export type Field =
   | { type: "boolean"; key: string; label: string; help?: string; optional?: boolean }
   | { type: "select"; key: string; label: string; options: string[]; help?: string; optional?: boolean }
   | { type: "list"; key: string; label: string; item: Field[]; itemLabel?: string; help?: string; max?: number }
-  | { type: "strings"; key: string; label: string; help?: string; max?: number };
+  | { type: "strings"; key: string; label: string; help?: string; max?: number }
+  // A nested object. An optional group can be switched off entirely, which saves it as null.
+  | { type: "group"; key: string; label: string; fields: Field[]; help?: string; optional?: boolean };
 
 export type Section<T = Record<string, unknown>> = {
   key: string; // also the Shopify metaobject handle
@@ -76,6 +78,13 @@ export function validate(fields: Field[], input: unknown, path = ""): Record<str
         out[field.key] = list.filter((s) => s.trim() !== "");
         break;
       }
+      case "group":
+        if ((value === null || value === undefined) && field.optional) {
+          out[field.key] = null;
+          break;
+        }
+        out[field.key] = validate(field.fields, value, where);
+        break;
       case "list": {
         const list = value ?? [];
         if (!Array.isArray(list)) throw new Error(`${where} must be a list.`);

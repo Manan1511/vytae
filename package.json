@@ -6,7 +6,8 @@
     "test": "node --test \"netlify/functions/lib/*.test.ts\"",
     "dev": "react-router dev",
     "build": "react-router build",
-    "typecheck": "react-router typegen && tsc --noEmit"
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "admin:hash-password": "node scripts/hash-admin-password.ts"
   },
   "type": "module",
   "private": "true",
