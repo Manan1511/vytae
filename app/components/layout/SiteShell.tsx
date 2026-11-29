@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { PREVIEW_KEY, usePreviewing } from "../../lib/content";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { CartPanel } from "./CartPanel";
 import { SiteFooter } from "./SiteFooter";
@@ -34,6 +35,7 @@ type SiteShellProps = {
 
 export function SiteShell({ children, variant = "hero", active }: SiteShellProps) {
   const progress = useScrollProgress(variant === "solid");
+  const previewing = usePreviewing();
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[linear-gradient(180deg,#ffffff_0%,#f1f6fc_22%,#e3edf8_60%,#d3e2f2_100%)] text-ink">
@@ -57,6 +59,25 @@ export function SiteShell({ children, variant = "hero", active }: SiteShellProps
       </main>
       <SiteFooter />
       <CartPanel />
+      {previewing && (
+        <div className="fixed bottom-5 left-5 z-[90] flex items-center gap-3 rounded-full bg-[#8a5300] py-2 pr-2 pl-4 text-[13px] font-semibold text-white shadow-lg">
+          Previewing unpublished drafts
+          <button
+            type="button"
+            onClick={() => {
+              try {
+                sessionStorage.removeItem(PREVIEW_KEY);
+              } catch {
+                // Storage blocked: preview was never on.
+              }
+              window.location.reload();
+            }}
+            className="cursor-pointer rounded-full border-0 bg-white px-3 py-1 text-[12px] font-semibold text-[#8a5300]"
+          >
+            Exit preview
+          </button>
+        </div>
+      )}
     </div>
   );
 }

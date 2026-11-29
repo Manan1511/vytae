@@ -14,5 +14,6 @@ export default [
   route("batch/:code", "routes/batch-code.tsx"),
   route("account", "routes/account.tsx"),
   route("policies/:doc", "routes/policies.tsx"),
+  route("admin", "routes/admin.tsx"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

@@ -58,11 +58,12 @@ export async function loader() {
 
 export default function App() {
   const { content } = useLoaderData<typeof loader>();
+  const admin = useLocation().pathname.startsWith("/admin");
   return (
     <SiteContentProvider baked={content}>
       <CartProvider>
         <PageTracking />
-        <MotionFx />
+        {!admin && <MotionFx />}
         <Outlet />
       </CartProvider>
     </SiteContentProvider>
