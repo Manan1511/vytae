@@ -76,7 +76,7 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
 
         <Link to="/" aria-label="VYTAE home" className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2">
           <img
-            src={solid ? "/assets/vytae-logo-black.svg" : "/assets/vytae-logo-white.svg"}
+            src={solid ? "/assets/vytae-logo-blue.svg" : "/assets/vytae-logo-white.svg"}
             alt="VYTAE"
             width={92}
             height={25}
