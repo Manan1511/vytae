@@ -6,5 +6,9 @@ export function meta() {
 
 // Client-only: the page checks the session with the admin functions, then shows sign-in or the editor.
 export default function AdminPage() {
-  return <AdminApp />;
+  return (
+    <div data-admin="">
+      <AdminApp />
+    </div>
+  );
 }

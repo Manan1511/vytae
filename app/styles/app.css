@@ -84,7 +84,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: min(88vh, 860px, 56vw);
+  min-height: min(calc(88vh / var(--ui-zoom)), 860px, calc(56vw / var(--ui-zoom)));
   overflow: hidden;
 }
 .hero-media {
@@ -112,8 +112,8 @@
   }
   .hero-media {
     position: relative;
-    height: 62vw;
-    margin-top: -14vw;
+    height: calc(62vw / var(--ui-zoom));
+    margin-top: calc(-14vw / var(--ui-zoom));
     object-position: 64% 55%;
     mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 30%);
     -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 30%);
@@ -124,8 +124,8 @@
 }
 @media (max-width: 759px) {
   .hero-media {
-    height: 108vw;
-    margin-top: -30vw;
+    height: calc(108vw / var(--ui-zoom));
+    margin-top: calc(-30vw / var(--ui-zoom));
     /* Puts the products of the stock picture in the middle. A slide with its own phone crop sets --pos-sm to 50%. */
     object-position: var(--pos-sm, 82%) 60%;
   }
@@ -136,7 +136,7 @@
   input,
   select,
   textarea {
-    font-size: 16px;
+    font-size: calc(16px / var(--ui-zoom));
   }
 }
 
@@ -152,9 +152,20 @@
   }
 }
 
-/* Desktop reads about 10% smaller, like the site at 90% browser zoom, so more of each page fits on one screen. */
+/* The whole site is drawn a little smaller than the design, so more of each page fits on one screen: 88% on phones and
+   tablets, 80% on desktop. Sizes given in vw or vh are scaled too, so divide by --ui-zoom where one must fill the screen. */
+:root {
+  --ui-zoom: 0.88;
+}
 @media (min-width: 1024px) {
-  body {
-    zoom: 0.9;
+  :root {
+    --ui-zoom: 0.8;
   }
+}
+body {
+  zoom: var(--ui-zoom);
+}
+/* The admin keeps its normal size. */
+body:has([data-admin]) {
+  zoom: 1;
 }

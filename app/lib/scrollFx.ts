@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useState, type RefObject } from "react";
 
 const EASE = "cubic-bezier(.2,.7,.2,1)";
+// The site is drawn scaled down (see app.css). This is how many screen pixels one of the element's CSS pixels covers,
+// for converting between getBoundingClientRect() and style values.
+const scaleOf = (el: HTMLElement) => (el.offsetWidth ? el.getBoundingClientRect().width / el.offsetWidth : 1) || 1;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const onScrollOrResize = (fn: () => void) => {
   window.addEventListener("scroll", fn, { passive: true });
@@ -60,7 +63,7 @@ export function usePassportFlow(wrapRef: RefObject<HTMLElement | null>, glanceRe
       const r = wrap.getBoundingClientRect();
       const line = vh() * 0.62;
       const h = reduce ? r.height : Math.max(0, Math.min(r.height, line - r.top));
-      if (fill) fill.style.height = `${h}px`;
+      if (fill) fill.style.height = `${h / scaleOf(wrap)}px`;
       nodes.forEach((n) => {
         const on = h >= n.getBoundingClientRect().top + 7 - r.top;
         if (on && !n.dataset.on) {
@@ -175,7 +178,7 @@ export function usePinnedTrack(
       const next = {
         narrow,
         dist: Math.max(0, t.scrollWidth - parent.clientWidth + 40),
-        vh: window.innerHeight,
+        vh: window.innerHeight / scaleOf(parent),
         ch: parent.offsetHeight,
       };
       setPin((p) => (p.narrow === narrow && p.dist === next.dist && p.vh === next.vh && p.ch === next.ch ? p : next));
@@ -212,7 +215,7 @@ export function usePinnedTrack(
     };
     const tick = () => {
       const start = pin.vh - pin.ch - 24;
-      target = pin.dist > 0 ? Math.min(1, Math.max(0, (start - el.getBoundingClientRect().top) / pin.dist)) : 0;
+      target = pin.dist > 0 ? Math.min(1, Math.max(0, (start - el.getBoundingClientRect().top / scaleOf(el)) / pin.dist)) : 0;
       if (!raf) raf = requestAnimationFrame(step);
     };
     tick();
