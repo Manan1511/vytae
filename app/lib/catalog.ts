@@ -261,6 +261,13 @@ export async function loadPolicy(key: Policy["key"]): Promise<PolicyView | null>
 }
 
 // Batch passports are keyed by their lowercase code in Shopify. The record holds the whole passport.
+// The newest batch, for shoppers who don't have a number to hand. A placeholder until the batch database is
+// connected: it returns the last batch in the content file. Only this function needs to change then.
+export async function loadLatestBatch(): Promise<{ code: string; product: string } | null> {
+  const latest = Object.entries(BATCHES).at(-1);
+  return latest ? { code: latest[0], product: latest[1].key } : null;
+}
+
 // Batch passports are site content entries named batch-<code>, edited in the admin.
 export async function loadBatch(code: string): Promise<Batch | null> {
   if (!storefrontEnabled) return BATCHES[code] ?? null;

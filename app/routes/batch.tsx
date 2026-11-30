@@ -4,7 +4,7 @@ import { SiteShell } from "../components/layout/SiteShell";
 import { Eyebrow } from "../components/ui/Eyebrow";
 import { Stroke } from "../components/ui/icons";
 import type { Batch, Check, Stat } from "../content/batches";
-import { loadBatch } from "../lib/catalog";
+import { loadBatch, loadLatestBatch } from "../lib/catalog";
 import { usePassportFlow, usePinnedTrack } from "../lib/scrollFx";
 import { seoMeta } from "../lib/seo";
 
@@ -113,6 +113,14 @@ export default function BatchPage() {
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [view]);
 
+  const fillLatest = async () => {
+    const latest = await loadLatestBatch().catch(() => null);
+    if (!latest) return setError(CHECK_FAILED);
+    setProduct(latest.product);
+    setInput(latest.code);
+    setError("");
+  };
+
   const restart = () => {
     setView("enter");
     setBatchCode("");
@@ -193,7 +201,16 @@ export default function BatchPage() {
                     </span>
                   )}
                   <div className="flex flex-wrap justify-between gap-2 text-[13px] text-[#4a6488]">
-                    <span>Printed on your pack, or scan the QR to fill both in.</span>
+                    <span>
+                      If you do not have a batch no.{" "}
+                      <button
+                        type="button"
+                        onClick={() => void fillLatest()}
+                        className="cursor-pointer border-0 bg-transparent p-0 text-[13px] font-semibold text-ink underline underline-offset-[3px] hover:text-ink-hover"
+                      >
+                        click to see latest batch
+                      </button>
+                    </span>
                   </div>
                 </form>
               </div>
