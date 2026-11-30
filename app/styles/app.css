@@ -152,10 +152,10 @@
   }
 }
 
-/* The whole site is drawn a little smaller than the design, so more of each page fits on one screen: 88% on phones and
-   tablets, 80% on desktop. Sizes given in vw or vh are scaled too, so divide by --ui-zoom where one must fill the screen. */
+/* Desktop is drawn at 80% of the design, so more of each page fits on one screen. Phones and tablets are full size.
+   Sizes given in vw or vh are scaled too, so divide by --ui-zoom where one must fill the screen. */
 :root {
-  --ui-zoom: 0.88;
+  --ui-zoom: 1;
 }
 @media (min-width: 1024px) {
   :root {
