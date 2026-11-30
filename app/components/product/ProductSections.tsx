@@ -1,9 +1,8 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { PASSPORT_CHECKS, inr, type Product } from "../../content/products";
 import { useSavedCartStore } from "../../lib/cart";
 import { Reveal } from "../../lib/motion";
-import { useStackedCards } from "../../lib/scrollFx";
 import { whatsappUrl } from "../../lib/whatsapp";
 import { BRAND_PATHS } from "../ui/brand";
 import { Fill, Stroke } from "../ui/icons";
@@ -80,11 +79,9 @@ export function WhySection({ product, n }: { product: Product; n: SectionNumbers
   );
 }
 
+// The product page keeps the short version. The research itself lives on the science page.
 export function ScienceSection({ product, n }: { product: Product; n: SectionNumbers }) {
   const science = product.science;
-  const cardsRef = useRef<HTMLDivElement>(null);
-  // Sticky header (56px) plus the sub-nav (60px), with a little air.
-  useStackedCards(cardsRef, 124);
   if (!science) return null;
 
   return (
@@ -93,84 +90,18 @@ export function ScienceSection({ product, n }: { product: Product; n: SectionNum
       data-screen-label="Science"
       className="mx-auto max-w-[1320px] scroll-mt-[132px] px-[clamp(20px,3vw,40px)] pb-[clamp(56px,6vw,88px)]"
     >
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-start gap-[clamp(24px,4vw,64px)]">
-        <div className="flex flex-col gap-[18px] min-[760px]:sticky min-[760px]:top-[84px]">
-          <SectionLabel>{`${n.sci} · The science`}</SectionLabel>
-          <Reveal as="h2" className={HEADING}>
-            {science.title}
-          </Reveal>
-          <p className="m-0 text-[17px] leading-[1.6] text-pretty text-[#3d5a80]">{science.lede}</p>
-          <Reveal className={`mt-2 flex flex-col gap-3 rounded-[22px] p-[clamp(24px,2.8vw,32px)] ${DARK_PANEL}`}>
-            <span className="flex items-center gap-2.5 text-xs font-bold tracking-[0.14em] text-[rgba(255,255,255,0.9)] uppercase">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#15803d] text-[10px]">✓</span>
-              VYTAE’s takeaway
-            </span>
-            <span className="text-[clamp(18px,1.5vw,21px)] leading-[1.45] tracking-[-0.01em] text-pretty">
-              {science.take}
-            </span>
-            <span className="border-t border-[rgba(255,255,255,0.22)] pt-3 text-sm leading-[1.55] text-pretty text-[rgba(255,255,255,0.9)]">
-              {science.limit}
-            </span>
-          </Reveal>
-          <div className="flex flex-col gap-1.5 text-xs leading-[1.6] text-ink-soft">
-            <span className="text-[11px] font-bold tracking-[0.14em] text-ink uppercase">Key references</span>
-            <span className="[overflow-wrap:anywhere]">{science.refs}</span>
-            <em>{science.note}</em>
-          </div>
-        </div>
-
-        <div ref={cardsRef} className="flex flex-col gap-4">
-          {science.cards.map((card) => (
-            <Reveal
-              key={card.k}
-              data-stack-card=""
-              className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_48px_-36px_rgba(27,54,93,0.35)]"
-            >
-              <div className="flex flex-col gap-3 px-[clamp(22px,2.6vw,30px)] pt-[clamp(22px,2.6vw,30px)] pb-[clamp(18px,2vw,22px)]">
-                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                  <span className="text-xs font-bold tracking-[0.14em] whitespace-nowrap text-[#4f6b8f] uppercase">
-                    {card.k}
-                  </span>
-                  <span className="rounded-full bg-[#dcfce7] px-[11px] py-[5px] text-xs font-bold whitespace-nowrap text-[#15803d]">
-                    {card.dose}
-                  </span>
-                </div>
-                <span className="text-[clamp(24px,2.2vw,30px)] leading-[1.12] tracking-[-0.02em] text-balance">
-                  {card.t}
-                </span>
-              </div>
-              {card.studies.map((study) => (
-                <div
-                  key={study.who}
-                  className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap-x-6 gap-y-2 border-t border-[#e3eaf3] px-[clamp(22px,2.6vw,30px)] py-[18px]"
-                >
-                  <div className="flex max-w-[180px] flex-col gap-1.5">
-                    <span className="text-sm font-bold text-[#1b3a66]">{study.who}</span>
-                    <div className="flex flex-wrap gap-1">
-                      {study.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-frost px-[9px] py-[3px] text-[11px] font-bold whitespace-nowrap text-ink"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <span className="min-w-0 text-[15px] leading-[1.6] text-pretty text-[#3d5a80] [grid-column:span_3]">
-                    {study.d}
-                  </span>
-                </div>
-              ))}
-              <span className="flex gap-2.5 border-t border-[#e3eaf3] bg-[#f2f6fb] px-[clamp(22px,2.6vw,30px)] py-4 text-[13px] leading-[1.55] text-[#3d5a80]">
-                <span className="flex h-[18px] w-[18px] flex-none items-center justify-center rounded-full border-[1.5px] border-ink text-[10px] font-bold text-ink">
-                  i
-                </span>
-                {card.ctx}
-              </span>
-            </Reveal>
-          ))}
-        </div>
+      <div className="flex max-w-[640px] flex-col items-start gap-[18px]">
+        <SectionLabel>{`${n.sci} · The science`}</SectionLabel>
+        <Reveal as="h2" className={HEADING}>
+          {science.title}
+        </Reveal>
+        <p className="m-0 text-[17px] leading-[1.6] text-pretty text-[#3d5a80]">{science.lede}</p>
+        <Link
+          to="/science"
+          className="mt-2 inline-flex items-center rounded-full bg-ink px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-ink-hover hover:text-white"
+        >
+          Read the science →
+        </Link>
       </div>
     </section>
   );

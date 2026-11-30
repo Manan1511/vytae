@@ -18,61 +18,6 @@ const frame = (fn: () => void) => {
   };
 };
 
-// Cards that pile up under the sticky header on phones. Each card shrinks and dims slightly as the next one
-// slides over it. Cards are the [data-stack-card] children of `ref`; wider screens and reduced motion leave them alone.
-export function useStackedCards(ref: RefObject<HTMLElement | null>, top: number) {
-  useEffect(() => {
-    const root = ref.current;
-    if (!root) return undefined;
-    const narrow = window.matchMedia("(max-width: 759px)");
-    const cards = () => [...root.querySelectorAll<HTMLElement>("[data-stack-card]")];
-    let stacked = false;
-
-    const reset = () => {
-      cards().forEach((c) => c.removeAttribute("style"));
-      stacked = false;
-    };
-    const update = () => {
-      if (!narrow.matches || reducedMotion()) {
-        if (stacked) reset();
-        return;
-      }
-      stacked = true;
-      const list = cards();
-      const vh = window.innerHeight;
-      list.forEach((c, i) => {
-        const stick = Math.min(top, vh - c.offsetHeight - 16);
-        const next = list[i + 1];
-        let p = 0;
-        if (next) {
-          const end = Math.max(top, stick) + 24;
-          p = Math.max(0, Math.min(1, (vh - next.getBoundingClientRect().top) / (vh - end)));
-        }
-        Object.assign(c.style, {
-          animation: "none",
-          opacity: "1",
-          // A card taller than the screen pins by its bottom edge, so it holds still for a beat before the next card
-          // covers it and the end of the card can be read.
-          marginBottom: next && c.offsetHeight > vh - top - 16 ? "96px" : "",
-          position: "sticky",
-          top: `${stick}px`,
-          zIndex: String(i + 1),
-          transform: `scale(${(1 - 0.06 * p).toFixed(4)})`,
-          filter: `brightness(${(1 - 0.08 * p).toFixed(3)})`,
-        });
-      });
-    };
-
-    const tick = frame(update);
-    update();
-    const off = onScrollOrResize(tick);
-    return () => {
-      off();
-      reset();
-    };
-  }, [ref, top]);
-}
-
 // Keeps the active tab of a horizontally scrolling tab row on screen, scrolling only the row itself.
 export function useFollowActiveTab(navRef: RefObject<HTMLElement | null>, active: string) {
   useEffect(() => {

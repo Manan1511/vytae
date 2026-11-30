@@ -139,7 +139,7 @@ export const PRODUCT_FIELDS: Field[] = [
     key: "science",
     label: "Science section",
     optional: true,
-    help: "Switch off for products without their own research section.",
+    help: "The product page shows the heading and intro, with a button to the science page. The other fields are kept but not shown. Switch off to hide the section.",
     fields: [
       { type: "text", key: "title", label: "Heading" },
       { type: "textarea", key: "lede", label: "Intro" },
