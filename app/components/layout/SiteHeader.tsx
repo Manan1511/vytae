@@ -11,6 +11,9 @@ const NAV = [
   { label: "Contact", to: "/contact" },
 ];
 
+// The phone menu also holds batch verification, above About. Wider screens show it in the header instead.
+const MENU = NAV.flatMap((link) => (link.label === "About" ? [{ label: "Verify", to: "/batch" }, link] : [link]));
+
 function useScrolled(threshold: number) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -80,7 +83,7 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
             alt="VYTAE"
             width={92}
             height={25}
-            className="h-[17px] w-auto min-[340px]:h-[19px] min-[420px]:h-[25px]"
+            className="h-[25px] w-auto"
           />
         </Link>
 
@@ -88,10 +91,9 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
           <Link
             to="/batch"
             title="Check your Batch Passport"
-            className="flex items-center border-b border-current py-1 text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap [color:inherit] hover:opacity-75"
+            className="hidden items-center border-b border-current py-1 text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap [color:inherit] hover:opacity-75 min-[960px]:flex"
           >
-            <span className="hidden min-[760px]:inline">Batch-Verification</span>
-            <span className="min-[760px]:hidden">Verify</span>
+            Batch-Verification
           </Link>
           <Link to="/account" aria-label="Account" className="flex items-center p-1 [color:inherit]">
             <Stroke size={20}>
@@ -115,7 +117,7 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
 
       {menuOpen && (
         <nav className="absolute top-14 right-0 left-0 z-40 hidden flex-col bg-mist px-5 pt-2 pb-5 text-ink shadow-[0_1px_0_#dde7f2,0_24px_40px_-24px_rgba(27,54,93,0.3)] max-[959px]:flex">
-          {NAV.map((link) => (
+          {MENU.map((link) => (
             <Link
               key={link.to}
               to={link.to}
