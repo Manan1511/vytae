@@ -83,6 +83,10 @@ async function writeSearchFiles(): Promise<void> {
   ].join("\n");
   await writeFile(join(out, "robots.txt"), robots);
 
+  // Pages that were not prerendered (a batch code, a product added since the last build) get the empty app shell,
+  // which then loads the right route. The home page's HTML would not match them.
+  await writeFile(join(out, "_redirects"), "/* /__spa-fallback.html 200\n");
+
   if (!SITE_URL) {
     console.warn("VITE_SITE_URL is not set, so sitemap.xml was not written.");
     return;

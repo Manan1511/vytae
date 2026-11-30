@@ -2,11 +2,8 @@
   command = "npm run build"
   publish = "build/client"
 
-# Static hosting with SPA fallback for client routes that are not prerendered.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# The SPA fallback for pages that are not prerendered is written to _redirects by the build (react-router.config.ts).
+# It is not set here because `netlify dev` would apply it to the dev server and break every page.
 
 [[headers]]
   for = "/*"
@@ -43,6 +40,9 @@
 # Local development with the admin and payment functions: `netlify dev` runs the site and the functions together.
 [dev]
   command = "npm run dev -- --port 5191 --strictPort"
+  # Not the build folder: its _redirects file must not apply to the dev server.
+  publish = "public"
+  autoLaunch = false
   targetPort = 5191
   port = 8888
   framework = "#custom"
