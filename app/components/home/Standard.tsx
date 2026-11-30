@@ -42,19 +42,21 @@ function StandardItem({
   body,
   linkLabel,
   side,
+  className,
 }: {
   n: string;
   title: string;
   body: string;
   linkLabel?: string;
   side: "left" | "right";
+  className?: string;
 }) {
   const alignment =
     side === "left"
       ? "items-end text-right max-[759px]:items-start max-[759px]:text-left"
       : "items-start text-left";
   return (
-    <Reveal className={`flex flex-col gap-3.5 ${alignment}`}>
+    <Reveal className={`flex flex-col gap-3.5 ${alignment} ${className ?? ""}`}>
       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-frost text-sm font-semibold tabular-nums">
         {n}
       </span>
@@ -95,7 +97,7 @@ export function Standard() {
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)] items-center gap-[clamp(32px,4vw,56px)] max-[759px]:grid-cols-[minmax(0,1fr)]">
-        <div className="flex flex-col gap-[clamp(40px,6vw,80px)]">
+        <div className="flex flex-col gap-[clamp(40px,6vw,80px)] max-[759px]:hidden">
           {left.map((item) => (
             <StandardItem key={item.n} {...item} side="left" />
           ))}
@@ -103,9 +105,21 @@ export function Standard() {
         <div className="flex justify-center max-[759px]:-order-1">
           <canvas ref={canvasRef} className="block aspect-square w-full max-w-[560px]" />
         </div>
-        <div className="flex flex-col gap-[clamp(40px,6vw,80px)]">
+        <div className="flex flex-col gap-[clamp(40px,6vw,80px)] max-[759px]:hidden">
           {right.map((item) => (
             <StandardItem key={item.n} {...item} side="right" />
+          ))}
+        </div>
+
+        {/* Phones: the four points in one row that scrolls sideways, like the testimonials. */}
+        <div role="region" aria-label={content.heading} tabIndex={0} className="no-scrollbar -mx-10 grid snap-x snap-mandatory grid-flow-col auto-cols-[82%] gap-4 overflow-x-auto scroll-px-10 px-10 pt-1 pb-6 min-[760px]:hidden">
+          {items.map((item) => (
+            <StandardItem
+              key={item.n}
+              {...item}
+              side="right"
+              className="snap-start rounded-3xl border border-line bg-white p-6 shadow-[0_1px_0_rgba(27,54,93,0.05),0_30px_60px_-40px_rgba(27,54,93,0.4)]"
+            />
           ))}
         </div>
       </div>
