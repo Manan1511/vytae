@@ -152,7 +152,7 @@
   }
 }
 
-/* Desktop is drawn at 80% of the design and phones at 95%, so more of each page fits on one screen. Tablets are full size.
+/* Desktop is drawn at 90% of the design and phones at 95%, so more of each page fits on one screen. Tablets are full size.
    Sizes given in vw or vh are scaled too, so divide by --ui-zoom where one must fill the screen. */
 :root {
   --ui-zoom: 1;
@@ -164,7 +164,7 @@
 }
 @media (min-width: 1024px) {
   :root {
-    --ui-zoom: 0.8;
+    --ui-zoom: 0.9;
   }
 }
 body {
