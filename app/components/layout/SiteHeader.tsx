@@ -49,7 +49,7 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
           aria-expanded={menuOpen}
           className="-ml-[11px] hidden h-11 w-11 cursor-pointer justify-self-start border-0 bg-transparent p-0 [color:inherit] max-[959px]:block"
         >
-          <span className="relative mx-auto block h-3.5 w-[26px]">
+          <span className="relative mx-auto block h-3.5 w-[22px]">
             <span
               className="absolute inset-x-0 top-0 h-[1.6px] rounded-[2px] bg-current transition-transform duration-300 ease-soft"
               style={{ transform: menuOpen ? "translateY(6px) rotate(45deg)" : "none" }}
@@ -83,7 +83,7 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
             alt="VYTAE"
             width={92}
             height={25}
-            className="h-[30px] w-auto min-[1024px]:h-[32px]"
+            className="h-[25px] w-auto min-[1024px]:h-[32px]"
           />
         </Link>
 
@@ -96,13 +96,13 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
             Batch-Verification
           </Link>
           <Link to="/account" aria-label="Account" className="flex items-center p-1 [color:inherit]">
-            <Stroke size={20} className="h-6 w-6">
+            <Stroke size={20} className="min-[1024px]:h-6 min-[1024px]:w-6">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
             </Stroke>
           </Link>
           <Link to="/bag" aria-label="Bag" className="relative flex items-center p-1 [color:inherit]">
-            <Stroke size={20} className="h-6 w-6">
+            <Stroke size={20} className="min-[1024px]:h-6 min-[1024px]:w-6">
               <path d="M5 8h14l-1 12H6z" />
               <path d="M9 8a3 3 0 0 1 6 0" />
             </Stroke>
