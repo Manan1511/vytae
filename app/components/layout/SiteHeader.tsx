@@ -65,7 +65,7 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
           </span>
         </button>
 
-        <nav aria-label="Main" className="hidden gap-[26px] text-[13px] font-medium tracking-[0.01em] min-[960px]:flex">
+        <nav aria-label="Main" className="hidden gap-[26px] text-[13px] font-medium tracking-[0.01em] min-[960px]:flex min-[1024px]:text-[16px]">
           {NAV.map((link) => (
             <Link
               key={link.to}
@@ -83,7 +83,7 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
             alt="VYTAE"
             width={92}
             height={25}
-            className="h-[25px] w-auto"
+            className="h-[25px] w-auto min-[1024px]:h-[32px]"
           />
         </Link>
 
@@ -91,18 +91,18 @@ export function SiteHeader({ variant = "hero", active }: { variant?: "hero" | "s
           <Link
             to="/batch"
             title="Check your Batch Passport"
-            className="hidden items-center border-b border-current py-1 text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap [color:inherit] hover:opacity-75 min-[960px]:flex"
+            className="hidden items-center border-b border-current py-1 text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap [color:inherit] hover:opacity-75 min-[960px]:flex min-[1024px]:text-[16px]"
           >
             Batch-Verification
           </Link>
           <Link to="/account" aria-label="Account" className="flex items-center p-1 [color:inherit]">
-            <Stroke size={20}>
+            <Stroke size={20} className="min-[1024px]:h-6 min-[1024px]:w-6">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
             </Stroke>
           </Link>
           <Link to="/bag" aria-label="Bag" className="relative flex items-center p-1 [color:inherit]">
-            <Stroke size={20}>
+            <Stroke size={20} className="min-[1024px]:h-6 min-[1024px]:w-6">
               <path d="M5 8h14l-1 12H6z" />
               <path d="M9 8a3 3 0 0 1 6 0" />
             </Stroke>
