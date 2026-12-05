@@ -1,16 +1,24 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
+import { useCheckout } from "../../lib/checkout";
 import { inr } from "../../content/products";
 import { FREE_SHIPPING_FROM, useCartStore, useSavedCartStore } from "../../lib/cart";
 import { closeCartPanel, useCartPanelOpen } from "../../lib/cartPanel";
 import { Stroke } from "../ui/icons";
+
+// Payment methods Razorpay Checkout offers. Drawn as plain icons rather than brand logos.
+const PAY_METHODS = [
+  { label: "UPI", icon: "M13 3L5 14h6l-1 7 8-11h-6z" },
+  { label: "Cards", icon: "M3 6h18v12H3zM3 10h18" },
+  { label: "Netbanking", icon: "M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18" },
+];
 
 // Slide-in cart. "Add to bag" opens it, and Secure checkout goes straight to the details step.
 export function CartPanel() {
   const open = useCartPanelOpen();
   const store = useSavedCartStore();
   const { cart, error } = useCartStore(store);
-  const navigate = useNavigate();
+  const startCheckout = useCheckout();
   const closeRef = useRef<HTMLButtonElement>(null);
   const [code, setCode] = useState("");
   const [codeOpen, setCodeOpen] = useState(false);
@@ -46,8 +54,7 @@ export function CartPanel() {
 
   const checkout = () => {
     closeCartPanel();
-    navigate("/bag?step=details");
-    window.scrollTo(0, 0);
+    startCheckout.cart(lines);
   };
 
   return (
@@ -93,11 +100,24 @@ export function CartPanel() {
           </div>
         ) : (
           <>
-            {toFree > 0 && (
-              <p className="m-0 bg-frost px-5 py-2.5 text-center text-[13px] font-medium text-ink">
-                Add {inr(toFree)} more for free delivery.
+            <div className="flex flex-col gap-2 bg-frost px-5 py-3">
+              <p className="m-0 text-center text-[13px] font-medium text-ink">
+                {toFree > 0 ? `Add ${inr(toFree)} more for free delivery.` : "You’ve got free delivery."}
               </p>
-            )}
+              <div
+                role="progressbar"
+                aria-label="Progress to free delivery"
+                aria-valuemin={0}
+                aria-valuemax={FREE_SHIPPING_FROM}
+                aria-valuenow={Math.min(total, FREE_SHIPPING_FROM)}
+                className="h-1.5 overflow-hidden rounded-full bg-white"
+              >
+                <span
+                  className="block h-full rounded-full bg-[#15803d] transition-[width] duration-500 ease-soft"
+                  style={{ width: `${Math.min(100, (total / FREE_SHIPPING_FROM) * 100)}%` }}
+                />
+              </div>
+            </div>
             <ul className="m-0 flex flex-1 list-none flex-col gap-4 overflow-y-auto p-5">
               {lines.map((line) => (
                 <li key={line.id} className="grid grid-cols-[72px_minmax(0,1fr)_auto] gap-3.5">
@@ -217,6 +237,16 @@ export function CartPanel() {
               >
                 Secure checkout · {inr(total)}
               </button>
+              <ul aria-label="Ways to pay" className="m-0 flex list-none justify-center gap-2 p-0">
+                {PAY_METHODS.map((method) => (
+                  <li key={method.label} className="flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1 text-[11px] font-semibold text-ink-body">
+                    <Stroke size={14}>
+                      <path d={method.icon} />
+                    </Stroke>
+                    {method.label}
+                  </li>
+                ))}
+              </ul>
               <Link to="/bag" onClick={closeCartPanel} className="self-center text-[13px] font-semibold underline underline-offset-4">
                 View bag
               </Link>

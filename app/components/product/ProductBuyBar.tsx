@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
 import { inr, type Product } from "../../content/products";
-import { buyNowHref } from "../../lib/cart";
+import { useCheckout } from "../../lib/checkout";
 import { sizedImage } from "../../lib/shopify/image";
 
 const STEP_BUTTON = "h-10 w-9 cursor-pointer border-0 bg-transparent text-lg font-medium text-ink";
@@ -21,7 +20,7 @@ export function ProductBuyBar({
   added: boolean;
   addItem: () => void;
 }) {
-  const navigate = useNavigate();
+  const checkout = useCheckout();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -78,7 +77,7 @@ export function ProductBuyBar({
           </button>
           <button
             type="button"
-            onClick={() => navigate(buyNowHref(product.handle, qty))}
+            onClick={() => checkout.buyNow(product.handle, qty)}
             className="h-12 flex-1 cursor-pointer rounded-full border-0 bg-ink px-7 text-[15px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-ink-hover"
           >
             Buy now →

@@ -1,7 +1,7 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { inr, type Product } from "../../content/products";
-import { buyNowHref } from "../../lib/cart";
+import { useCheckout } from "../../lib/checkout";
 import { sizedImage, sizedSrcSet } from "../../lib/shopify/image";
 import { Stroke } from "../ui/icons";
 
@@ -15,7 +15,7 @@ type HeroProps = {
 
 // Gallery and buy box. Subscribe & Save appears as in the design but is not available yet.
 export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps) {
-  const navigate = useNavigate();
+  const checkout = useCheckout();
   const [img, setImg] = useState(0);
   const [seen, setSeen] = useState([0]);
   const show = (i: number) => {
@@ -24,7 +24,7 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
   };
   const badge = product.step.replace(/^Step \d+ · /, "");
 
-  const buyNow = () => navigate(buyNowHref(product.handle, qty));
+  const buyNow = () => checkout.buyNow(product.handle, qty);
 
   return (
     <section
@@ -56,7 +56,7 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
             ))}
           </div>
 
-          <div className="relative w-full overflow-hidden bg-white max-[759px]:order-1 max-[759px]:h-[96vw] max-[759px]:rounded-[20px] min-[760px]:h-[min(64vh,600px,110vw)] min-[760px]:min-h-[320px] min-[760px]:rounded-3xl">
+          <div className="relative w-full overflow-hidden bg-white max-[759px]:order-1 max-[759px]:h-[96vw] max-[759px]:rounded-[20px] min-[760px]:h-[min(64vh,600px,110vw)] min-[1024px]:h-[min(62vh/var(--ui-zoom),500px)] min-[760px]:min-h-[320px] min-[760px]:rounded-3xl">
             {product.images.map((src, i) =>
               seen.includes(i) && (
                 <img
@@ -94,10 +94,10 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
           )}
         </div>
 
-        <div className="sticky top-[84px] flex flex-col gap-[18px] pt-1">
-          <div className="flex flex-col gap-2.5">
+        <div className="sticky top-[84px] flex flex-col gap-[18px] pt-1 min-[1024px]:gap-3">
+          <div className="flex flex-col gap-2.5 min-[1024px]:gap-1.5">
             <span className="text-xs font-bold tracking-[0.16em] text-ink-muted uppercase">{product.eyebrow}</span>
-            <h1 className="m-0 text-[clamp(44px,5vw,72px)] leading-[0.98] font-normal tracking-[-0.03em]">
+            <h1 className="m-0 text-[clamp(44px,5vw,72px)] leading-[0.98] font-normal tracking-[-0.03em] min-[1024px]:text-[52px]">
               {product.name}
             </h1>
             <a href="#reviews" className="flex items-center gap-2.5 text-sm text-ink-body">
@@ -118,8 +118,8 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
             </div>
           </div>
 
-          <div className="flex items-baseline gap-3 border-t border-line-soft pt-4">
-            <span className="text-[clamp(34px,3vw,42px)] font-medium tracking-[-0.025em] tabular-nums">
+          <div className="flex items-baseline gap-3 border-t border-line-soft pt-4 min-[1024px]:pt-2.5">
+            <span className="text-[clamp(34px,3vw,42px)] font-medium tracking-[-0.025em] tabular-nums min-[1024px]:text-[32px]">
               {inr(product.price)}
             </span>
             <span className="text-[13px] text-ink-soft">Inclusive of all taxes</span>
@@ -131,7 +131,7 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
               type="button"
               role="radio"
               aria-checked="true"
-              className="grid cursor-pointer grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-3.5 rounded-[14px] border-[1.5px] border-ink bg-[#f5f8fc] px-4 py-3.5 text-left text-ink"
+              className="grid cursor-pointer grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-3.5 rounded-[14px] border-[1.5px] border-ink bg-[#f5f8fc] px-4 py-3.5 text-left text-ink min-[1024px]:py-2.5"
             >
               <span className="flex h-5 w-5 items-center justify-center rounded-full border-[1.5px] border-ink">
                 <span className="h-2.5 w-2.5 rounded-full bg-ink" />
@@ -147,7 +147,7 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
               role="radio"
               aria-checked="false"
               disabled
-              className="grid cursor-not-allowed grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-3.5 rounded-[14px] border border-line bg-white px-4 py-3.5 text-left text-ink opacity-60"
+              className="grid cursor-not-allowed grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-3.5 rounded-[14px] border border-line bg-white px-4 py-3.5 text-left text-ink opacity-60 min-[1024px]:py-2.5"
             >
               <span className="flex h-5 w-5 items-center justify-center rounded-full border-[1.5px] border-[#9fb3cc]" />
               <span className="flex min-w-0 flex-col gap-0.5">
@@ -164,7 +164,7 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
                 type="button"
                 onClick={() => setQty(Math.max(1, qty - 1))}
                 aria-label="Decrease"
-                className="h-[52px] w-11 cursor-pointer border-0 bg-transparent text-lg font-medium text-ink"
+                className="h-[52px] min-[1024px]:h-[46px] w-11 cursor-pointer border-0 bg-transparent text-lg font-medium text-ink"
               >
                 −
               </button>
@@ -173,7 +173,7 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
                 type="button"
                 onClick={() => setQty(Math.min(10, qty + 1))}
                 aria-label="Increase"
-                className="h-[52px] w-11 cursor-pointer border-0 bg-transparent text-lg font-medium text-ink"
+                className="h-[52px] min-[1024px]:h-[46px] w-11 cursor-pointer border-0 bg-transparent text-lg font-medium text-ink"
               >
                 +
               </button>
@@ -181,14 +181,14 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
             <button
               type="button"
               onClick={addItem}
-              className="h-[52px] min-w-[140px] flex-1 cursor-pointer rounded-full border border-ink bg-white text-[15px] font-semibold whitespace-nowrap text-ink hover:bg-frost"
+              className="h-[52px] min-[1024px]:h-[46px] min-w-[140px] flex-1 cursor-pointer rounded-full border border-ink bg-white text-[15px] font-semibold whitespace-nowrap text-ink hover:bg-frost"
             >
               {added ? "Added ✓" : "Add to bag"}
             </button>
             <button
               type="button"
               onClick={buyNow}
-              className="flex h-[52px] min-w-[140px] flex-1 cursor-pointer items-center justify-center rounded-full bg-ink text-[15px] font-semibold whitespace-nowrap text-white hover:bg-ink-hover"
+              className="flex h-[52px] min-[1024px]:h-[46px] min-w-[140px] flex-1 cursor-pointer items-center justify-center rounded-full bg-ink text-[15px] font-semibold whitespace-nowrap text-white hover:bg-ink-hover"
             >
               Buy now →
             </button>
@@ -205,7 +205,7 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
             </span>
           </span>
 
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-x-5 gap-y-3 border-y border-line-soft py-4">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-x-5 gap-y-3 border-y border-line-soft py-4 min-[1024px]:py-2.5">
             {product.points.map((point) => (
               <span key={point} className="flex items-start gap-2.5 text-sm leading-[1.45]">
                 <span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full border border-line text-[11px] font-bold text-ink">

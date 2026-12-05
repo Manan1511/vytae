@@ -5,6 +5,7 @@ import { INDIAN_STATES } from "../content/states";
 import { inr } from "../content/products";
 import { trackAddPaymentInfo, trackBeginCheckout } from "../lib/analytics";
 import { FREE_SHIPPING_FROM, SHIPPING_FEE, parseBuyLine, useBuyNowStore, useCartStore, useSavedCartStore } from "../lib/cart";
+import { magicEnabled, useCheckout } from "../lib/checkout";
 import { LAST_ORDER_KEY, confirmPayment, openCheckout, startPayment, type ConfirmedPayment } from "../lib/payment";
 
 export function meta() {
@@ -39,6 +40,7 @@ export default function BagPage() {
   const store = buyNowStore ?? savedStore;
   const { cart, error } = useCartStore(store);
 
+  const startCheckout = useCheckout();
   const [step, setStep] = useState<Step>(() => (buy || searchParams.get("step") === "details" ? "details" : "bag"));
   const [details, setDetails] = useState<Details>(EMPTY_DETAILS);
   const [code, setCode] = useState("");
@@ -474,7 +476,7 @@ export default function BagPage() {
               )}
 
               {step === "bag" && (
-                <button type="button" onClick={() => setStep("details")} className={PRIMARY}>
+                <button type="button" onClick={() => (magicEnabled && !buy ? startCheckout.cart(lines) : setStep("details"))} className={PRIMARY}>
                   Checkout
                 </button>
               )}

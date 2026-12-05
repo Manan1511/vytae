@@ -37,14 +37,14 @@ export function buildOrderInput(input: PaidOrderInput) {
     lastName,
     address1: checkout.address.line,
     city: checkout.address.city,
-    provinceCode: checkout.address.state,
+    provinceCode: checkout.address.state || undefined,
     zip: checkout.address.pin,
     countryCode: "IN",
     phone: checkout.contact.phone,
   };
 
   return {
-    email: checkout.contact.email,
+    email: checkout.contact.email || undefined,
     phone: checkout.contact.phone,
     currency: "INR",
     presentmentCurrency: "INR",
@@ -59,7 +59,7 @@ export function buildOrderInput(input: PaidOrderInput) {
     shippingAddress: address,
     billingAddress: address,
     customer: {
-      toUpsert: { email: checkout.contact.email, firstName, lastName, phone: checkout.contact.phone },
+      toUpsert: { email: checkout.contact.email || undefined, firstName, lastName, phone: checkout.contact.phone },
     },
     discountCode:
       checkout.discountCode && checkout.discountPaise > 0

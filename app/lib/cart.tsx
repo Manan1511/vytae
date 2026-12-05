@@ -293,7 +293,7 @@ async function createCart(persist: Persist, merchandiseId: string, quantity: num
 // Variant IDs are looked up once per product and reused for the rest of the visit.
 const variantIds = new Map<string, Promise<string>>();
 
-function variantIdFor(handle: string): Promise<string> {
+export function variantIdFor(handle: string): Promise<string> {
   let found = variantIds.get(handle);
   if (!found) {
     found = storefrontQuery<{ product: { variants: { nodes: { id: string }[] } } | null }>(VARIANT_QUERY, { handle }).then(

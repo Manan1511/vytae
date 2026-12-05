@@ -2,7 +2,7 @@ import { HttpError } from "./http.ts";
 import { toPaise } from "./money.ts";
 import { storefrontPrivateQuery } from "./shopify.ts";
 
-export type PricedLine = { variantId: string; title: string; quantity: number; unitPaise: number };
+export type PricedLine = { variantId: string; title: string; quantity: number; unitPaise: number; sku: string; image: string };
 
 export type PricedCart = {
   lines: PricedLine[];
@@ -27,6 +27,8 @@ const CART_CREATE = `mutation PriceCart($input: CartInput!) {
               id
               price { amount }
               availableForSale
+              sku
+              image { url }
               product { title }
             }
           }
@@ -49,6 +51,8 @@ type CartResponse = {
             id: string;
             price: { amount: string };
             availableForSale: boolean;
+            sku: string | null;
+            image: { url: string } | null;
             product: { title: string };
           };
         }[];
@@ -86,6 +90,8 @@ export async function priceCart(input: {
       title: variant.product.title,
       quantity: node.quantity,
       unitPaise: toPaise(variant.price.amount),
+      sku: variant.sku ?? "",
+      image: variant.image?.url ?? "",
     };
   });
 

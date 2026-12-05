@@ -1,6 +1,6 @@
 import { json } from "./lib/http.ts";
-import { unpackNotes } from "./lib/notes.ts";
 import { createPaidOrder } from "./lib/orders.ts";
+import { paidCheckout } from "./lib/paid-checkout.ts";
 import { fetchOrder, fetchPayment } from "./lib/razorpay.ts";
 import { verifyWebhookSignature } from "./lib/signature.ts";
 
@@ -45,14 +45,14 @@ export default async function handler(request: Request): Promise<Response> {
 
   try {
     const [order, details] = await Promise.all([fetchOrder(payment.order_id), fetchPayment(payment.id)]);
-    if (details.status !== "captured" || details.order_id !== order.id || details.amount !== order.amount) {
+    if (details.status !== "captured" || details.order_id !== order.id) {
       console.error(`Webhook payment ${payment.id} does not match its order ${order.id}.`);
       return json({ received: true });
     }
 
     let checkout;
     try {
-      checkout = unpackNotes(order.notes);
+      checkout = await paidCheckout(order, details.amount);
     } catch (error) {
       console.error(`Order ${order.id} has unusable checkout notes.`, error);
       return json({ received: true });

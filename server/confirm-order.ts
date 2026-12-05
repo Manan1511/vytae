@@ -1,6 +1,7 @@
 import { HttpError, failure, json, readJson } from "./lib/http.ts";
 import { createPaidOrder } from "./lib/orders.ts";
-import { unpackNotes } from "./lib/notes.ts";
+import { MAGIC_VERSION } from "./lib/magic.ts";
+import { paidCheckout } from "./lib/paid-checkout.ts";
 import { fetchOrder, fetchPayment } from "./lib/razorpay.ts";
 import { verifyPaymentSignature } from "./lib/signature.ts";
 
@@ -35,10 +36,16 @@ export default async function handler(request: Request): Promise<Response> {
     if (payment.status !== "captured") {
       return json({ status: "pending", message: "Your payment is still processing." }, 202);
     }
-    if (payment.amount !== order.amount) throw new HttpError(400, "We couldn’t verify that payment.");
 
-    const checkout = unpackNotes(order.notes);
-    if (checkout.totalPaise !== payment.amount) throw new HttpError(400, "We couldn’t verify that payment.");
+    const checkout = await paidCheckout(order, payment.amount).catch((error: unknown) => {
+      console.error(error);
+      throw new HttpError(400, "We couldn’t verify that payment.");
+    });
+    // For the confirmation page. The standard checkout already knows these; Magic Checkout learns them here.
+    const summary =
+      order.notes.v === MAGIC_VERSION
+        ? { email: checkout.contact.email, amountPaise: payment.amount, discountPaise: checkout.discountPaise, shippingPaise: checkout.shippingPaise }
+        : {};
 
     try {
       const created = await createPaidOrder({
@@ -47,11 +54,11 @@ export default async function handler(request: Request): Promise<Response> {
         capturedPaise: payment.amount,
         checkout,
       });
-      return json({ status: "confirmed", orderName: created.name, orderId: created.id });
+      return json({ status: "confirmed", orderName: created.name, orderId: created.id, ...summary });
     } catch (error) {
       // The money is captured, so nothing is lost. The webhook retries the same order, and the admin monitor lists it.
       console.error(error);
-      return json({ status: "pending", message: "Payment received. We’re confirming your order." }, 202);
+      return json({ status: "pending", message: "Payment received. We’re confirming your order.", ...summary }, 202);
     }
   } catch (error) {
     return failure(error);

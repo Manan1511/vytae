@@ -55,6 +55,17 @@ export function createOrder(input: { amountPaise: number; receipt: string; notes
   });
 }
 
+// Magic Checkout orders carry line items as well, so the whole body is built by the caller.
+export function createOrderFrom(body: object): Promise<RazorpayOrder> {
+  return razorpay<RazorpayOrder>("POST", "/orders", body);
+}
+
+export async function fetchOrderByReceipt(receipt: string): Promise<RazorpayOrder> {
+  const found = await razorpay<{ items: RazorpayOrder[] }>("GET", `/orders?receipt=${encodeURIComponent(receipt)}`);
+  if (!found.items[0]) throw new Error(`No Razorpay order has receipt ${receipt}.`);
+  return found.items[0];
+}
+
 export function fetchOrder(orderId: string): Promise<RazorpayOrder> {
   return razorpay<RazorpayOrder>("GET", `/orders/${encodeURIComponent(orderId)}`);
 }

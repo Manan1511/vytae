@@ -25,9 +25,11 @@ export type RazorpayResponse = {
   razorpay_signature: string;
 };
 
-export type ConfirmedPayment =
-  | { status: "confirmed"; orderName: string; orderId: string }
-  | { status: "pending"; message: string };
+// Magic Checkout also reports what was paid and where the receipt goes; the standard checkout already knows.
+type PaidSummary = { email?: string; amountPaise?: number; discountPaise?: number; shippingPaise?: number };
+
+export type ConfirmedPayment = PaidSummary &
+  ({ status: "confirmed"; orderName: string; orderId: string } | { status: "pending"; message: string });
 
 export type CheckoutResult =
   | { kind: "paid"; response: RazorpayResponse }
@@ -71,11 +73,12 @@ export function confirmPayment(response: RazorpayResponse): Promise<ConfirmedPay
 
 let checkoutScript: Promise<void> | null = null;
 
-function loadCheckout(): Promise<void> {
+// A page uses one of the two scripts, chosen by whether Magic Checkout is on, so one cache is enough.
+function loadCheckout(src = CHECKOUT_SCRIPT): Promise<void> {
   if (window.Razorpay) return Promise.resolve();
   checkoutScript ??= new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = CHECKOUT_SCRIPT;
+    script.src = src;
     script.async = true;
     script.onload = () => resolve();
     script.onerror = () => {
@@ -107,6 +110,43 @@ export async function openCheckout(input: {
       description: "VYTAE order",
       order_id: input.orderId,
       prefill: { name: input.contact.name, email: input.contact.email, contact: input.contact.phone },
+      theme: { color: "#26497a" },
+      handler: (response: RazorpayResponse) => resolve({ kind: "paid", response }),
+      modal: { ondismiss: () => resolve({ kind: "dismissed" }) },
+    });
+    checkout.on("payment.failed", (event) =>
+      resolve({ kind: "failed", message: event.error?.description ?? "The payment didn’t go through. Try again." }),
+    );
+    checkout.open();
+  });
+}
+
+// ---- Magic Checkout (one-click) ----
+
+export type StartedMagic = {
+  keyId: string;
+  razorpayOrderId: string;
+  amountPaise: number;
+  lines: { name: string; quantity: number; unitPrice: number }[];
+};
+
+export function startMagic(lines: { variantId: string; quantity: number }[]): Promise<StartedMagic> {
+  return post<StartedMagic>("/api/magic/order", { lines });
+}
+
+// Razorpay's window asks for the phone, address, coupon and payment itself.
+export async function openMagicCheckout(input: { keyId: string; orderId: string }): Promise<CheckoutResult> {
+  await loadCheckout("https://checkout.razorpay.com/v1/magic-checkout.js");
+  const Checkout = window.Razorpay;
+  if (!Checkout) throw new Error("Secure payment could not be loaded. Try again.");
+
+  return new Promise<CheckoutResult>((resolve) => {
+    const checkout = new Checkout({
+      key: input.keyId,
+      one_click_checkout: true,
+      name: "VYTAE",
+      order_id: input.orderId,
+      show_coupons: true,
       theme: { color: "#26497a" },
       handler: (response: RazorpayResponse) => resolve({ kind: "paid", response }),
       modal: { ondismiss: () => resolve({ kind: "dismissed" }) },

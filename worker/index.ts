@@ -6,6 +6,10 @@ import adminSession from "../server/admin-session.ts";
 import adminUpload from "../server/admin-upload.ts";
 import confirmOrder from "../server/confirm-order.ts";
 import createPayment from "../server/create-payment.ts";
+import magicApply from "../server/magic-apply.ts";
+import magicOrder from "../server/magic-order.ts";
+import magicPromotions from "../server/magic-promotions.ts";
+import magicShipping from "../server/magic-shipping.ts";
 import razorpayWebhook from "../server/razorpay-webhook.ts";
 
 type Env = { ASSETS: { fetch: (request: Request) => Promise<Response> } };
@@ -17,6 +21,10 @@ const API: Record<string, (request: Request) => Promise<Response>> = {
   "/api/admin/upload": adminUpload,
   "/api/confirm-order": confirmOrder,
   "/api/create-payment": createPayment,
+  "/api/magic/order": magicOrder,
+  "/api/magic/shipping": magicShipping,
+  "/api/magic/promotions": magicPromotions,
+  "/api/magic/apply": magicApply,
   "/api/razorpay-webhook": razorpayWebhook,
 };
 

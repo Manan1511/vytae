@@ -45,6 +45,23 @@ allows per request, and a shop should not run into the free plan's daily request
 ### Razorpay
 Add a webhook pointing to `https://vytae.in/api/razorpay-webhook` for `payment.captured` and `order.paid`.
 
+## Magic Checkout (one-click), off by default
+
+Turn it on only after Razorpay has enabled Magic Checkout on the account (ask the Razorpay contact), and test with test
+keys first. It has not been run against Razorpay yet.
+
+1. In the Razorpay Dashboard, under Magic Checkout → Platform Setup, choose **Custom E-Commerce Platform** and enter:
+   - Get promotions URL: `https://vytae.in/api/magic/promotions`
+   - Apply promotions URL: `https://vytae.in/api/magic/apply`
+   - Shipping info URL (Shipping Setup → API): `https://vytae.in/api/magic/shipping`
+2. In Cloudflare, set `VITE_MAGIC_CHECKOUT` = `on` as **both** a build variable and a runtime variable, then redeploy.
+3. Test an order end to end: delivery fee under and over ₹999, a valid and an invalid code, payment, and that the
+   order appears in Shopify with the address. Razorpay's docs describe these callbacks loosely (method and field
+   names), so check the Worker logs if one of them fails.
+
+While it is on, "Buy now", the cart panel and the bag open Razorpay's window; cash on delivery stays off. Setting the
+variable to anything else goes back to the checkout on `/bag`.
+
 ## Working locally
 
 ```

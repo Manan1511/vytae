@@ -84,13 +84,13 @@ export function Standard() {
   return (
     <section
       data-screen-label="Standard"
-      className="mx-auto max-w-[1320px] px-10 pt-[clamp(56px,6vw,88px)] pb-[clamp(80px,10vw,128px)] min-[1024px]:pt-[clamp(40px,4vw,56px)]"
+      className="mx-auto max-w-[1320px] px-10 pt-[clamp(56px,6vw,88px)] pb-[clamp(80px,10vw,128px)] min-[1024px]:pt-[clamp(20px,3vh,56px)]"
     >
-      <div className="mb-[clamp(40px,5vw,64px)] flex flex-col items-center gap-[18px] min-[1024px]:mb-[clamp(24px,3vw,40px)] min-[1024px]:gap-[14px] text-center">
+      <div className="mb-[clamp(40px,5vw,64px)] flex flex-col items-center gap-[18px] min-[1024px]:mb-[clamp(12px,2.5vh,40px)] min-[1024px]:gap-2 text-center">
         <Eyebrow centered>{content.eyebrow}</Eyebrow>
         <Reveal
           as="h2"
-          className="m-0 text-[clamp(44px,6vw,88px)] leading-none font-normal tracking-[-0.03em] text-balance"
+          className="m-0 text-[clamp(44px,6vw,88px)] leading-none font-normal tracking-[-0.03em] text-balance min-[1024px]:text-[min(72px,8.5vh/var(--ui-zoom))]"
         >
           {content.heading}
         </Reveal>
@@ -103,7 +103,7 @@ export function Standard() {
           ))}
         </div>
         <div className="flex justify-center max-[759px]:-order-1">
-          <canvas ref={canvasRef} className="block aspect-square w-full max-w-[440px]" />
+          <canvas ref={canvasRef} className="block aspect-square w-full max-w-[440px] min-[1024px]:max-w-[min(440px,52vh/var(--ui-zoom))]" />
         </div>
         <div className="flex flex-col gap-[clamp(40px,6vw,80px)] max-[759px]:hidden">
           {right.map((item) => (
