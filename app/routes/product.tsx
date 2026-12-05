@@ -19,6 +19,7 @@ import { breadcrumbLd, faqLd, productLd, seoMeta } from "../lib/seo";
 import { loadCatalog, useLive } from "../lib/catalog";
 import NotFoundPage from "./not-found";
 import { addToBag } from "../lib/cartPanel";
+import { ProductBuyBar } from "../components/product/ProductBuyBar";
 
 async function loadProductRoute(handle: string | undefined) {
   const catalog = await loadCatalog();
@@ -94,13 +95,14 @@ function ProductView({ product, catalog }: { product: Product; catalog: Product[
   return (
     <SiteShell variant="solid" active="Shop">
       <ProductHero product={product} qty={qty} setQty={setQty} added={added} addItem={addItem} />
-      <ProductSubnav product={product} added={added} addItem={addItem} />
+      <ProductSubnav product={product} />
       <WhySection product={product} n={n} />
       <ScienceSection product={product} n={n} />
       <ProofSection product={product} n={n} />
       <PairsSection product={product} n={n} catalog={catalog} />
       <ReviewsSection product={product} n={n} />
       <FaqSection product={product} n={n} />
+      <ProductBuyBar product={product} qty={qty} setQty={setQty} added={added} addItem={addItem} />
     </SiteShell>
   );
 }

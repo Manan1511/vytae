@@ -174,3 +174,11 @@ body {
 body:has([data-admin]) {
   zoom: 1;
 }
+
+/* The chat button moves up while the product page's checkout bar is showing. */
+.whatsapp-fab {
+  transition: bottom 0.4s var(--ease-soft), background-color 0.3s;
+}
+body:has([data-buybar="on"]) .whatsapp-fab {
+  bottom: 100px;
+}

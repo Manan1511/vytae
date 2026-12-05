@@ -57,9 +57,10 @@ export function WhySection({ product, n }: { product: Product; n: SectionNumbers
         </div>
         <p className="m-0 max-w-[440px] text-base leading-[1.65] text-pretty text-[#3d5a80]">{product.whyLede}</p>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
+      {/* Phones: a row that swipes sideways. Wider screens: a grid. */}
+      <div role="region" aria-label="Why it works" tabIndex={0} className="no-scrollbar grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4 max-[759px]:-mx-5 max-[759px]:snap-x max-[759px]:snap-mandatory max-[759px]:auto-cols-[82%] max-[759px]:grid-flow-col max-[759px]:grid-cols-none max-[759px]:overflow-x-auto max-[759px]:scroll-px-5 max-[759px]:px-5 max-[759px]:pb-4">
         {product.why.map((item) => (
-          <Reveal key={item.t} className="flex flex-col overflow-hidden rounded-[22px] border border-line bg-white">
+          <Reveal key={item.t} className="flex snap-start flex-col overflow-hidden rounded-[22px] border border-line bg-white">
             <span className="relative block aspect-[4/3] bg-frost">
               <img src={item.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             </span>

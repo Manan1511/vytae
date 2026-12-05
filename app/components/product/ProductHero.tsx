@@ -158,7 +158,7 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div data-buy-actions="" className="flex flex-wrap gap-2.5">
             <div className="flex flex-none items-center rounded-full border border-line bg-white">
               <button
                 type="button"
@@ -171,7 +171,7 @@ export function ProductHero({ product, qty, setQty, added, addItem }: HeroProps)
               <span className="min-w-[18px] text-center font-semibold tabular-nums">{qty}</span>
               <button
                 type="button"
-                onClick={() => setQty(qty + 1)}
+                onClick={() => setQty(Math.min(10, qty + 1))}
                 aria-label="Increase"
                 className="h-[52px] w-11 cursor-pointer border-0 bg-transparent text-lg font-medium text-ink"
               >

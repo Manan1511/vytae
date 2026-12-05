@@ -1,21 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { inr, type Product } from "../../content/products";
+import type { Product } from "../../content/products";
 import { useFollowActiveTab } from "../../lib/scrollFx";
 
-// Anchor tabs that follow the section you are reading. The mini buy bar appears once the buy box has scrolled away.
+// Anchor tabs that follow the section you are reading.
 const SECTION_IDS = ["why", "science", "proof", "reviews", "faq"];
 
-export function ProductSubnav({
-  product,
-  added,
-  addItem,
-}: {
-  product: Product;
-  added: boolean;
-  addItem: () => void;
-}) {
+export function ProductSubnav({ product }: { product: Product }) {
   const [active, setActive] = useState("");
-  const [past, setPast] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   useFollowActiveTab(navRef, active);
 
@@ -27,7 +18,6 @@ export function ProductSubnav({
         if (el && el.getBoundingClientRect().top < 140) current = id;
       }
       setActive(current);
-      setPast(window.scrollY > 640);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -62,26 +52,6 @@ export function ProductSubnav({
             );
           })}
         </nav>
-        <div
-          className="flex flex-none items-center gap-3.5 transition-[opacity,transform] duration-[400ms]"
-          style={{
-            opacity: past ? 1 : 0,
-            transform: past ? "none" : "translateY(6px)",
-            pointerEvents: past ? "auto" : "none",
-          }}
-        >
-          <span className="hidden flex-col items-end leading-tight min-[760px]:flex">
-            <span className="text-sm font-semibold">{product.name}</span>
-            <span className="text-xs text-ink-muted">{inr(product.price)}</span>
-          </span>
-          <button
-            type="button"
-            onClick={addItem}
-            className="cursor-pointer rounded-full bg-ink px-5 py-[11px] text-[13px] font-semibold whitespace-nowrap text-white hover:bg-ink-hover"
-          >
-            {added ? "Added ✓" : "Add to bag"}
-          </button>
-        </div>
       </div>
     </div>
   );
