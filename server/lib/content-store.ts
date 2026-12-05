@@ -16,9 +16,9 @@ import {
   productFromForm,
   productToForm,
   type PolicyKey,
-} from "../../../app/content/kinds.ts";
-import { validate, type Field } from "../../../app/content/schema.ts";
-import { SECTION_LIST, findSection } from "../../../app/content/sections.ts";
+} from "../../app/content/kinds.ts";
+import { validate, type Field } from "../../app/content/schema.ts";
+import { SECTION_LIST, findSection } from "../../app/content/sections.ts";
 import { HttpError } from "./http.ts";
 import { adminQuery } from "./shopify.ts";
 

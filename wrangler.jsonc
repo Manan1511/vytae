@@ -1,0 +1,18 @@
+// Cloudflare Worker for vytae.in. The build writes the site to build/client; worker/index.ts handles the API.
+{
+  "name": "vytae",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Node's crypto and process.env, which the API code uses.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./build/client",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    // Serve /shop from shop/index.html without redirecting to /shop/, to match the links and canonical addresses.
+    "html_handling": "drop-trailing-slash"
+  },
+  // Keep the variables set in the Cloudflare dashboard when deploying from the repository.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

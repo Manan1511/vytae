@@ -1,6 +1,6 @@
 // Prints the ADMIN_PASSWORD_HASH line for a new admin password.
 // Run: npm run admin:hash-password -- "your password"
-import { hashPassword } from "../netlify/functions/lib/admin-auth.ts";
+import { hashPassword } from "../server/lib/admin-auth.ts";
 
 const password = process.argv[2] ?? "";
 if (password.length < 12) {

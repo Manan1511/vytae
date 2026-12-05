@@ -4,8 +4,6 @@ import { unpackNotes } from "./lib/notes.ts";
 import { fetchOrder, fetchPayment } from "./lib/razorpay.ts";
 import { verifyPaymentSignature } from "./lib/signature.ts";
 
-export const config = { path: "/api/confirm-order" };
-
 const MAX_BODY_BYTES = 4 * 1024;
 
 function requiredText(body: Record<string, unknown>, key: string): string {

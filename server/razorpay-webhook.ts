@@ -4,8 +4,6 @@ import { createPaidOrder } from "./lib/orders.ts";
 import { fetchOrder, fetchPayment } from "./lib/razorpay.ts";
 import { verifyWebhookSignature } from "./lib/signature.ts";
 
-export const config = { path: "/api/razorpay-webhook" };
-
 const MAX_BODY_BYTES = 64 * 1024;
 
 type WebhookEvent = {

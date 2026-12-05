@@ -7,3 +7,7 @@ build
 
 # Local Netlify folder
 .netlify
+
+# Local Cloudflare folder and local secrets
+.wrangler
+.dev.vars

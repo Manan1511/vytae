@@ -1,4 +1,4 @@
-// Shopify calls made from Netlify Functions. The Admin token and the private Storefront token stay on the server.
+// Shopify calls made from the Worker. The Admin token and the private Storefront token stay on the server.
 const DEFAULT_API_VERSION = "2026-07";
 
 function shopConfig(): { domain: string; version: string } {

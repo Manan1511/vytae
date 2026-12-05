@@ -2,8 +2,6 @@ import { requireAdmin } from "./lib/admin-auth.ts";
 import { createBatch, deleteBatch, discard, listItems, publish, saveDraft, type Kind } from "./lib/content-store.ts";
 import { HttpError, failure, json, readJson } from "./lib/http.ts";
 
-export const config = { path: "/api/admin/content" };
-
 const KINDS: Kind[] = ["section", "batch", "product", "article", "policy"];
 
 // GET: every editable item with its draft, live copy and status.

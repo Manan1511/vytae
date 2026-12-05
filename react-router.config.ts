@@ -12,8 +12,8 @@ const env: Record<string, string | undefined> = {
   ...process.env,
 };
 
-// Netlify sets URL during builds, so the sitemap works there before the client's own domain is set.
-const SITE_URL = (env.VITE_SITE_URL || env.URL || "").trim().replace(/\/+$/, "");
+// The public address, for the sitemap. Set VITE_SITE_URL in the build variables.
+const SITE_URL = (env.VITE_SITE_URL || "").trim().replace(/\/+$/, "");
 
 // Pages that are not in the sitemap: the bag and checkout, the account, and the confirmation page.
 const STATIC_PAGES = ["/", "/shop", "/science", "/about", "/contact", "/batch"];
@@ -82,10 +82,6 @@ async function writeSearchFiles(): Promise<void> {
     "",
   ].join("\n");
   await writeFile(join(out, "robots.txt"), robots);
-
-  // Pages that were not prerendered (a batch code, a product added since the last build) get the empty app shell,
-  // which then loads the right route. The home page's HTML would not match them.
-  await writeFile(join(out, "_redirects"), "/* /__spa-fallback.html 200\n");
 
   if (!SITE_URL) {
     console.warn("VITE_SITE_URL is not set, so sitemap.xml was not written.");

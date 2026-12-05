@@ -2,8 +2,6 @@ import { requireAdmin } from "./lib/admin-auth.ts";
 import { HttpError, failure, json, readJson } from "./lib/http.ts";
 import { adminQuery } from "./lib/shopify.ts";
 
-export const config = { path: "/api/admin/upload" };
-
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_BYTES = 20 * 1024 * 1024;
 

@@ -1,8 +1,6 @@
 import { checkOrigin, checkPassword, clearedCookie, isSignedIn, sessionCookie } from "./lib/admin-auth.ts";
 import { failure, json, readJson } from "./lib/http.ts";
 
-export const config = { path: "/api/admin/session" };
-
 // GET: is this browser signed in. POST { password }: sign in. DELETE: sign out.
 export default async function handler(request: Request): Promise<Response> {
   try {

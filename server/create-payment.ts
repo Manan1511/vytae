@@ -6,8 +6,6 @@ import { createOrder, razorpayKeyId } from "./lib/razorpay.ts";
 import { shippingPaise } from "./lib/shipping.ts";
 import { parsePaymentRequest } from "./lib/validate.ts";
 
-export const config = { path: "/api/create-payment" };
-
 const MAX_BODY_BYTES = 8 * 1024;
 
 // Prices the bag, works out delivery, and opens a Razorpay order. The amount is computed here from Shopify prices,

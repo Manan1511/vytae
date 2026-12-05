@@ -28,8 +28,8 @@ without a rebuild.
 
 1. **Content types** (once per store; safe to re-run, never overwrites edits):
    `SEED_ONLY=content node --env-file=.env.local scripts/seed-shopify.ts`
-2. **Password:** `npm run admin:hash-password -- "a long password"`, then set in Netlify (and `.env.local` for local
-   work):
+2. **Password:** `npm run admin:hash-password -- "a long password"`, then set as Cloudflare secrets (and in
+   `.env.local` for local work):
    - `ADMIN_PASSWORD_HASH` = the printed value
    - `ADMIN_SESSION_SECRET` = 32+ random characters
 3. **Shopify app scopes** (already granted on the dev store): `read/write_metaobject_definitions`,
@@ -38,10 +38,9 @@ without a rebuild.
 
 Without both admin variables the admin stays closed ("The admin is not set up yet.").
 
-## Local development
+## Local development and hosting
 
-`netlify dev` runs the site and the functions together on http://localhost:8888 (plain `npm run dev` has no
-functions, so the admin shows "The admin functions are not running").
+See [cloudflare.md](cloudflare.md). The admin needs the API, so use `npx wrangler dev`, not `npm run dev`.
 
 ## Security notes
 

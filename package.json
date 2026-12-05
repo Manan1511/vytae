@@ -3,20 +3,22 @@
   "version": "0.1.0",
   "description": "VYTAE storefront",
   "scripts": {
-    "test": "node --test \"netlify/functions/lib/*.test.ts\"",
+    "test": "node --test \"server/lib/*.test.ts\"",
     "dev": "react-router dev",
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc --noEmit",
-    "admin:hash-password": "node scripts/hash-admin-password.ts"
+    "admin:hash-password": "node scripts/hash-admin-password.ts",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "wrangler deploy"
   },
   "type": "module",
   "private": "true",
   "dependencies": {
     "@fontsource/hanken-grotesk": "^5.3.0",
+    "isbot": "^5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^8.5.0",
-    "isbot": "^5"
+    "react-router": "^8.5.0"
   },
   "devDependencies": {
     "@react-router/dev": "^8.5.0",
@@ -26,6 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.3.5",
+    "wrangler": "^4.171.0"
   }
 }

@@ -1,4 +1,4 @@
-import { INDIAN_STATES } from "../../../app/content/states.ts";
+import { INDIAN_STATES } from "../../app/content/states.ts";
 import { HttpError } from "./http.ts";
 
 export const MAX_LINES = 10;
