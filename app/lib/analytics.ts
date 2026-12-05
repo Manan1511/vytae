@@ -45,7 +45,8 @@ export function initAnalytics(): void {
       window.dataLayer?.push(arguments);
     };
     window.gtag("js", new Date());
-    window.gtag("config", GA4_ID, { send_page_view: false });
+    // Page views, including route changes, are counted by GA4's Enhanced measurement (on by default), so none are sent here.
+    window.gtag("config", GA4_ID);
     loadScript(`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`);
   }
 
@@ -64,8 +65,8 @@ export function initAnalytics(): void {
 const value = (items: TrackedItem[]) => items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 const contentIds = (items: TrackedItem[]) => items.map((item) => item.item_id);
 
-export function trackPageView(path: string): void {
-  ga("event", "page_view", { page_location: `${window.location.origin}${path}`, page_path: path });
+// Meta Pixel only: it does not follow route changes by itself.
+export function trackPageView(): void {
   pixel("track", "PageView");
 }
 

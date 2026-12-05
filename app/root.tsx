@@ -45,7 +45,7 @@ function PageTracking() {
     initAnalytics();
   }, []);
   useEffect(() => {
-    trackPageView(`${pathname}${search}`);
+    trackPageView();
   }, [pathname, search]);
   return null;
 }
