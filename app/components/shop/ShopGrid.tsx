@@ -20,17 +20,18 @@ export function ShopCard({ product }: { product: Product }) {
           {product.cardStep}
         </span>
       </Link>
-      <div className="flex flex-col gap-3.5 p-6">
+      <div className="flex flex-1 flex-col gap-3.5 p-6">
         <div className="flex items-baseline justify-between gap-3">
           <Link to={href} className="text-[28px] leading-[1.05] tracking-[-0.025em] text-ink">
             {product.name}
           </Link>
           <span className="text-base font-semibold tabular-nums">{inr(product.price)}</span>
         </div>
-        <span className="-mt-1.5 text-sm leading-[1.55] text-ink-soft">
+        {/* Room for two lines, and the rating and buttons sit at the bottom, so cards in a row line up. */}
+        <span className="-mt-1.5 min-h-[3.1em] text-sm leading-[1.55] text-ink-soft">
           {product.format} · {product.short}
         </span>
-        <span className="text-[13px] text-ink-muted">★ [4.8] · [000] reviews</span>
+        <span className="mt-auto text-[13px] text-ink-muted">★ [4.8] · [000] reviews</span>
         <div className="grid grid-cols-2 gap-2 pt-1">
           <button
             type="button"
