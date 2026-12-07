@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLoaderData } from "react-router";
 import { useSection } from "../lib/content";
 import { SiteShell } from "../components/layout/SiteShell";
@@ -38,22 +38,15 @@ const SORTS = [
 ] as const;
 type Sort = (typeof SORTS)[number]["value"];
 
-// Icons for the assurances, in order. Their titles and text are edited in the admin (Shop page).
-const ASSURANCES = [
-  {
-    title: "Secure online payments",
-    body: "Pay securely online, with UPI, cards or netbanking.",
-    icon: (
+// Icons the admin can choose for each assurance (Shop page). Titles and text are edited there too.
+const ASSURANCE_ICONS: Record<string, ReactNode> = {
+  payment: (
       <Stroke size={18}>
         <rect x="3" y="6" width="18" height="12" rx="2" />
         <circle cx="12" cy="12" r="2.5" />
       </Stroke>
     ),
-  },
-  {
-    title: "Tracked delivery",
-    body: "Fulfilled and tracked to your door.",
-    icon: (
+  delivery: (
       <Stroke size={18}>
         <path d="M3 7h11v9H3z" />
         <path d="M14 10h4l3 3v3h-7" />
@@ -61,11 +54,7 @@ const ASSURANCES = [
         <circle cx="17" cy="17.5" r="1.5" />
       </Stroke>
     ),
-  },
-  {
-    title: "Traceable batches",
-    body: "Every pack links to its Batch Passport.",
-    icon: (
+  batch: (
       <Stroke size={18}>
         <rect x="4" y="4" width="6" height="6" rx="1" />
         <rect x="14" y="4" width="6" height="6" rx="1" />
@@ -73,13 +62,8 @@ const ASSURANCES = [
         <path d="M14 14h2v2h-2zM18 18h2v2h-2z" />
       </Stroke>
     ),
-  },
-  {
-    title: "Help on WhatsApp",
-    body: "Real people, quick answers.",
-    icon: <Fill size={18} d={BRAND_PATHS.whatsapp} />,
-  },
-];
+  whatsapp: <Fill size={18} d={BRAND_PATHS.whatsapp} />,
+};
 
 export default function ShopPage() {
   const c = useSection("shop");
@@ -197,7 +181,7 @@ export default function ShopPage() {
           {c.assurances.map((a, i) => (
             <Reveal key={i} className="flex flex-col gap-2.5">
               <span className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[rgba(27,54,93,0.12)] bg-[rgba(255,255,255,0.8)]">
-                {ASSURANCES[i % ASSURANCES.length].icon}
+                {ASSURANCE_ICONS[a.icon] ?? ASSURANCE_ICONS.batch}
               </span>
               <span className="text-[17px] font-semibold">{a.title}</span>
               <span className="text-sm leading-[1.55] text-ink-soft">{a.body}</span>

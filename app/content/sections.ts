@@ -312,6 +312,7 @@ export const SECTIONS = {
         itemLabel: "title",
         max: 4,
         item: [
+          { type: "select", key: "icon", label: "Icon", options: ["delivery", "payment", "batch", "whatsapp"] },
           { type: "text", key: "title", label: "Title" },
           { type: "text", key: "body", label: "Text" },
         ],
@@ -321,10 +322,10 @@ export const SECTIONS = {
       heading: "Shop VYTAE",
       lead: "Considered formulas, tested batch by batch.",
       assurances: [
-        { title: "Secure online payments", body: "Pay securely online, with UPI, cards or netbanking." },
-        { title: "Tracked delivery", body: "Fulfilled and tracked to your door." },
-        { title: "Traceable batches", body: "Every pack links to its Batch Passport." },
-        { title: "Help on WhatsApp", body: "Real people, quick answers." },
+        { icon: "delivery", title: "Tracked delivery", body: "Fulfilled and tracked to your door." },
+        { icon: "payment", title: "Secure online payments", body: "Pay securely online, with UPI, cards or netbanking." },
+        { icon: "batch", title: "Traceable batches", body: "Every pack links to its Batch Passport." },
+        { icon: "whatsapp", title: "Help on WhatsApp", body: "Real people, quick answers." },
       ],
     },
   },
