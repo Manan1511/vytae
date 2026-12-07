@@ -2,6 +2,8 @@
 // Prices are the seeded values from Bag.dc.html. Bracketed placeholders from the design stay in the copy.
 // Seed source for Shopify (scripts/seed-shopify.ts) and the offline fallback when the Storefront is not configured.
 
+import { PRODUCT_PAGES, type ProductPage } from "./productPage.ts";
+
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 export type Study = { who: string; tags: string[]; d: string };
@@ -51,6 +53,8 @@ export type Product = {
   pairBody: string;
   testimonials: { q: string; product: string }[];
   faqs: { q: string; a: string }[];
+  // The product page itself (buy box, sections). See productPage.ts.
+  pdp: ProductPage;
 };
 
 // Shared evidence cards. The sleep ritual page reuses them.
@@ -133,6 +137,7 @@ const REST_REFS =
 export const PRODUCTS: Product[] = [
   {
     handle: "sleep-ritual",
+    pdp: PRODUCT_PAGES["sleep-ritual"],
     home: { moment: "Full ritual", desc: "Night Onset + Rest Well together: both steps, best value. Save [00]%.", specs: ["Night Onset · Sachet", "Rest Well · Capsule"], tag: "Set", image: "/assets/life-sachets.webp" },
     name: "The Sleep Ritual",
     price: 1799,
@@ -190,6 +195,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "night-reset",
+    pdp: PRODUCT_PAGES["night-reset"],
     home: { moment: "Sleep onset", desc: "Stir into water as you start to wind down.", specs: ["Glycine", "L-Theanine"], tag: "Sachet", image: "/assets/life-pour.webp" },
     name: "Night Onset",
     price: 899,
@@ -247,6 +253,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "rest-well",
+    pdp: PRODUCT_PAGES["rest-well"],
     home: { moment: "Deep sleep", desc: "Take one before bed, as the second step.", specs: ["Magnesium bisglycinate"], tag: "Capsule", image: "/assets/night-reset-scene.webp" },
     name: "Rest Well",
     price: 1099,
@@ -317,13 +324,6 @@ export const PRODUCTS: Product[] = [
       },
     ],
   },
-];
-
-// Product-page evidence checks, shown in the Batch Passport band.
-export const PASSPORT_CHECKS = [
-  { n: "01", t: "Ingredient sourcing", d: "Sourced by VYTAE against global purity specs" },
-  { n: "02", t: "Manufacturing", d: "GMP, WHO-GMP and FSSAI-licensed facility" },
-  { n: "03", t: "Independent testing", d: "NABL-accredited third-party lab" },
 ];
 
 export const SHOP_BANNERS = [

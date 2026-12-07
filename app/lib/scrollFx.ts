@@ -21,17 +21,6 @@ const frame = (fn: () => void) => {
   };
 };
 
-// Keeps the active tab of a horizontally scrolling tab row on screen, scrolling only the row itself.
-export function useFollowActiveTab(navRef: RefObject<HTMLElement | null>, active: string) {
-  useEffect(() => {
-    const nav = navRef.current;
-    const tab = nav?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (!nav || !tab) return;
-    const left = tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
-    nav.scrollTo({ left: Math.max(0, left), behavior: reducedMotion() ? "auto" : "smooth" });
-  }, [navRef, active]);
-}
-
 // The passport page's scroll story. A green line fills down the stages as you read, each handover lights up with a
 // pulse when the line reaches it, stage cards rise in and the one under the reading line is highlighted, and the
 // three checkpoint cards pop in with their tick and result pill.

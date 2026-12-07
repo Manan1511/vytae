@@ -1,30 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useLoaderData } from "react-router";
 import { SiteShell } from "../components/layout/SiteShell";
-import { ProductHero } from "../components/product/ProductHero";
-import { ProductSubnav } from "../components/product/ProductSubnav";
-import {
-  FaqSection,
-  PairsSection,
-  ProofSection,
-  ReviewsSection,
-  ScienceSection,
-  WhySection,
-  sectionNumbers,
-} from "../components/product/ProductSections";
+import { ProductPage as ProductContent } from "../components/product/ProductPage";
 import type { Product } from "../content/products";
-import { useSavedCartStore } from "../lib/cart";
 import { trackViewItem } from "../lib/analytics";
 import { breadcrumbLd, faqLd, productLd, seoMeta } from "../lib/seo";
-import { loadCatalog, useLive } from "../lib/catalog";
+import { loadCatalog, loadPosts, useLive, type Post } from "../lib/catalog";
 import NotFoundPage from "./not-found";
-import { addToBag } from "../lib/cartPanel";
-import { ProductBuyBar } from "../components/product/ProductBuyBar";
 
 async function loadProductRoute(handle: string | undefined) {
-  const catalog = await loadCatalog();
+  const [catalog, posts] = await Promise.all([loadCatalog(), loadPosts().catch((): Post[] => [])]);
   const product = catalog.find((p) => p.handle === handle) ?? null;
-  return { product, catalog };
+  return { product, catalog, posts };
 }
 
 export function loader({ params }: { params: { handle?: string } }) {
@@ -74,35 +61,17 @@ export default function ProductPage() {
   const catalog = useLive(data.catalog, loadCatalog);
   const product = catalog.find((p) => p.handle === data.product?.handle) ?? data.product;
   if (!product) return <NotFoundPage />;
-  return <ProductView key={product.handle} product={product} catalog={catalog} />;
+  return <ProductView key={product.handle} product={product} catalog={catalog} posts={data.posts} />;
 }
 
-// Quantity and the added state live here so the buy box and the sticky mini bar stay in step.
-function ProductView({ product, catalog }: { product: Product; catalog: Product[] }) {
-  const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
-  const cartStore = useSavedCartStore();
-  const addItem = () => {
-    void addToBag(cartStore, product.handle, qty);
-    setAdded(true);
-  };
-  const n = sectionNumbers(product);
-
+function ProductView({ product, catalog, posts }: { product: Product; catalog: Product[]; posts: Post[] }) {
   useEffect(() => {
     trackViewItem({ item_id: product.handle, item_name: product.name, price: product.price, quantity: 1 });
   }, [product.handle, product.name, product.price]);
 
   return (
     <SiteShell variant="solid" active="Shop">
-      <ProductHero product={product} qty={qty} setQty={setQty} added={added} addItem={addItem} />
-      <ProductSubnav product={product} />
-      <WhySection product={product} n={n} />
-      <ScienceSection product={product} n={n} />
-      <ProofSection product={product} n={n} />
-      <PairsSection product={product} n={n} catalog={catalog} />
-      <ReviewsSection product={product} n={n} />
-      <FaqSection product={product} n={n} />
-      <ProductBuyBar product={product} qty={qty} setQty={setQty} added={added} addItem={addItem} />
+      <ProductContent product={product} catalog={catalog} posts={posts} />
     </SiteShell>
   );
 }

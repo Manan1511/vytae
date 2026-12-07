@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { BATCHES, type Batch } from "../content/batches";
 import { POLICIES, policyHtml, type Policy } from "../content/policies";
 import { PRODUCTS, SHOP_BANNERS, type Product } from "../content/products";
+import { emptyProductPage } from "../content/productPage";
 import { FEATURED, HOME_ARTICLE_SLUGS, MORE_SLUGS, POSTS, articleBodyHtml, type Post } from "../content/science";
 import { previewOn } from "./content";
 import { storefrontEnabled, storefrontQuery } from "./shopify/storefront";
@@ -107,6 +108,8 @@ function toProduct(node: ProductNode): Product | null {
     ...content,
     // Benefit tiles come from the content file until the store content carries them.
     benefits: content.benefits ?? PRODUCTS.find((p) => p.handle === node.handle)?.benefits,
+    // Product page copy: the store's, else the content file's, else blank. Missing keys fall back one by one.
+    pdp: { ...emptyProductPage(), ...PRODUCTS.find((p) => p.handle === node.handle)?.pdp, ...content.pdp },
     handle: node.handle,
     name: node.title,
     price: Math.round(Number(node.priceRange.minVariantPrice.amount)),

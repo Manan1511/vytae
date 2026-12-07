@@ -182,3 +182,236 @@ body:has([data-admin]) {
 body:has([data-buybar="on"]) .whatsapp-fab {
   bottom: 100px;
 }
+
+/* Product page (components/product/ProductPage.tsx): the parts Tailwind classes cannot say on their own. */
+.pdp-marquee {
+  animation: marquee 40s linear infinite;
+}
+.pdp-struck {
+  position: relative;
+  display: inline-block;
+}
+.pdp-struck::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  right: -5px;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: rgba(38, 73, 122, 0.7);
+  transform: rotate(-2.5deg);
+}
+.pdp-cmp {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(6px, 1.2vw, 16px);
+  align-items: center;
+}
+.pdp-jx {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-areas: "h t" "p t";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(28px, 4vw, 56px);
+  row-gap: 24px;
+  align-items: start;
+}
+.pdp-jx-h {
+  grid-area: h;
+}
+.pdp-tl {
+  grid-area: t;
+}
+.pdp-jx-p {
+  grid-area: p;
+}
+.pdp-tl-i {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.pdp-tl-i:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 56px;
+  bottom: -26px;
+  width: 1.5px;
+  background: rgba(255, 255, 255, 0.32);
+}
+.pdp-tl-n {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #26497a;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 960px) {
+  .pdp-jx {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "h" "t" "p";
+    grid-template-rows: auto;
+  }
+  .pdp-why {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pdp-why-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 6px;
+    padding: 20px;
+  }
+  .pdp-why-card > :not(.pdp-why-icon) {
+    grid-column: 2;
+  }
+  .pdp-why-icon {
+    grid-row: 1 / span 2;
+  }
+}
+@media (max-width: 720px) {
+  .pdp-tl-i {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pdp-tl-i:not(:last-child)::before {
+    left: 15px;
+    top: 50px;
+  }
+  .pdp-tl-n {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .pdp-cmp {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  /* Benefit cards and journey stages become rows that swipe sideways. */
+  .pdp-why {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 12px;
+    margin: 0 -20px;
+    padding: 2px 20px 10px;
+  }
+  .pdp-why::-webkit-scrollbar,
+  .pdp-tl::-webkit-scrollbar {
+    display: none;
+  }
+  .pdp-why > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  .pdp-why-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+  .pdp-why-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .pdp-tl {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 12px;
+    margin: 0 -18px;
+    padding: 0 18px 10px;
+  }
+  .pdp-tl-i {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pdp-tl-i::before {
+    display: none;
+  }
+  .pdp-tl-n {
+    margin-top: 0;
+  }
+  .pdp-tl-i > div {
+    flex: 1;
+  }
+  .pdp-cmp {
+    grid-template-columns: minmax(0, 1fr) 68px 68px;
+    column-gap: 0;
+  }
+  .pdp-cmp > * {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .pdp-cmp > .pdp-cmp-l {
+    padding: 13px 10px 13px 0;
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+  .pdp-cmp > [role="cell"] {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+  .pdp-cmp > [role="cell"]:nth-child(2) {
+    background: #f4f8fd;
+  }
+  .pdp-cmp > [role="columnheader"] {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid #cddbeb;
+    align-self: stretch;
+    justify-content: flex-end;
+  }
+  .pdp-cmp > .pdp-cmp-us {
+    background: #f4f8fd;
+    border-radius: 12px 12px 0 0;
+  }
+  .pdp-cmp-word {
+    font-size: 12.5px;
+    letter-spacing: 0.2em;
+    padding-left: 0.2em;
+  }
+  .pdp-cmp-them {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 0;
+  }
+  .pdp-cmp-them::after {
+    content: "Others*";
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5f7797;
+  }
+  /* The chat button stays out of the buy box until the checkout bar shows. */
+  body:has(#buy):not(:has([data-buybar="on"])) .whatsapp-fab {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdp-marquee {
+    animation: none;
+  }
+}
